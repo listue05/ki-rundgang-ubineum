@@ -65,9 +65,11 @@ h1,h2,h3,h4,p,li,.opt,.bubble,.why,.btn,.tag,.eyebrow,.msg,summary{overflow-wrap
 .opt[aria-pressed="true"]::after{content:"✓";margin-left:auto;color:var(--teal);font-size:1.2rem}
 .steps{font:600 .85rem var(--f-head);color:var(--muted)}
 /* avatar */
-.guide{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:end}
-.guide .face{width:96px;height:120px;border-radius:18px;overflow:hidden;background:var(--stage);border:2px solid var(--teal-soft)}
-.guide .face img{width:100%;height:auto;display:block;transform:scale(1.9);transform-origin:50% 4%}
+.guide{display:grid;grid-template-columns:clamp(118px,36vw,176px) 1fr;gap:12px;align-items:center}
+.guide .face{width:100%;aspect-ratio:5/6;border-radius:22px;overflow:hidden;background:var(--stage);border:3px solid var(--teal-soft)}
+.guide .face img{width:100%;height:auto;display:block;transform:scale(1.25);transform-origin:50% 0%}
+.tournav{display:flex;gap:10px;flex-wrap:wrap}
+.tournav .chip{font-size:.95rem;padding:9px 14px}
 .bubble{position:relative;background:var(--teal-soft);border-radius:18px 18px 18px 4px;padding:14px 16px;font-size:1.05rem}
 .bubble .speak{margin-top:8px}
 .icon-btn{font:600 .9rem var(--f-head);display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--teal);color:var(--teal);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer}
@@ -189,7 +191,7 @@ const T = {
    t_kurz:"Kurz",t_kurz_s:"ca. 15 Minuten",t_mittel:"Mittel",t_mittel_s:"ca. 30 Minuten",t_lang:"Lang",t_lang_s:"60 Minuten und mehr",
    overview:"Ihr Rundgang",overview_lead:"So haben wir Ihren Rundgang zusammengestellt:",go:"Los geht's",
    map_next:"Ihre nächste Station",reached:"Station erreicht",scan_title:"QR-Code an der Station scannen",
-   scan_lead:"Tippen Sie auf „Kamera öffnen“ und halten Sie das Gerät vor den QR-Code an der Tür.",scan_demo:"Weiter ohne Scan",cam_open:"Kamera öffnen",cam_wait:"Suche QR-Code …",cam_err:"Die Kamera ließ sich nicht öffnen. Erlauben Sie den Kamerazugriff im Browser oder scannen Sie den Code mit der normalen Kamera-App.",cam_other:"Das ist der Code für eine andere Station. Kein Problem, wir öffnen sie für Sie.",cam_unknown:"Dieser Code gehört nicht zum Rundgang.",
+   scan_lead:"Tippen Sie auf „Kamera öffnen“ und halten Sie das Gerät vor den QR-Code an der Tür.",scan_demo:"Weiter ohne Scan",cam_open:"Kamera öffnen",prev:"Vorherige Station",prev_overview:"Zur Übersicht",prev_last:"Zurück zur letzten Station",restart:"Neu starten",restart_title:"Rundgang neu starten?",restart_same:"Von vorn, gleiches Profil",restart_new:"Neues Profil anlegen",cam_wait:"Suche QR-Code …",cam_err:"Die Kamera ließ sich nicht öffnen. Erlauben Sie den Kamerazugriff im Browser oder scannen Sie den Code mit der normalen Kamera-App.",cam_other:"Das ist der Code für eine andere Station. Kein Problem, wir öffnen sie für Sie.",cam_unknown:"Dieser Code gehört nicht zum Rundgang.",
    scan_note:"Sie können den Code auch mit der normalen Kamera-App Ihres Handys scannen.",
    more:"Willst du mehr erfahren?",more_s:"Weitere Ausstattung in diesem Raum",why:"Warum empfehlen wir das?",read:"Vorlesen",stop:"Stopp",
    done_station:"Station abgeschlossen",finish:"Zum Abschluss",ask_title:"Fragen an die Begleiterin",ask_ph:"Ihre Frage, z. B. Was macht der Herd?",ask_send:"Fragen",
@@ -212,7 +214,7 @@ const T = {
    t_kurz:"Short",t_kurz_s:"about 15 minutes",t_mittel:"Medium",t_mittel_s:"about 30 minutes",t_lang:"Long",t_lang_s:"60 minutes or more",
    overview:"Your tour",overview_lead:"This is how we put your tour together:",go:"Let's go",
    map_next:"Your next station",reached:"I have arrived",scan_title:"Scan the QR code at the station",
-   scan_lead:"Tap „Open camera“ and hold the device in front of the QR code at the door.",scan_demo:"Continue without scanning",cam_open:"Open camera",cam_wait:"Looking for a QR code …",cam_err:"The camera could not be opened. Allow camera access in your browser or scan the code with your normal camera app.",cam_other:"This code belongs to another station. No problem, we will open it for you.",cam_unknown:"This code is not part of the tour.",
+   scan_lead:"Tap „Open camera“ and hold the device in front of the QR code at the door.",scan_demo:"Continue without scanning",cam_open:"Open camera",prev:"Previous station",prev_overview:"Back to overview",prev_last:"Back to last station",restart:"Restart",restart_title:"Restart the tour?",restart_same:"From the start, same profile",restart_new:"Create a new profile",cam_wait:"Looking for a QR code …",cam_err:"The camera could not be opened. Allow camera access in your browser or scan the code with your normal camera app.",cam_other:"This code belongs to another station. No problem, we will open it for you.",cam_unknown:"This code is not part of the tour.",
    scan_note:"You can also scan the code with your phone's normal camera app.",
    more:"Want to know more?",more_s:"More features in this room",why:"Why do we recommend this?",read:"Read aloud",stop:"Stop",
    done_station:"Station completed",finish:"Finish",ask_title:"Ask your guide",ask_ph:"Your question",ask_send:"Ask",
@@ -388,7 +390,7 @@ function flatMap(target,doneRooms,from){
 const app=document.getElementById("app"), topEl=document.getElementById("top");
 function header(progress){
   topEl.innerHTML=`<div class="top"><div class="top-in"><div class="brand"><span class="dot">u</span><span>ubineum</span><small>· KI-Rundgang</small></div>
-  <button class="chip" data-lang="de" aria-pressed="${S.lang==="de"}">DE</button><button class="chip" data-lang="en" aria-pressed="${S.lang==="en"}">EN</button></div>
+  ${S.view!=="start"&&!location.hash?`<button class="chip" data-restart aria-label="${t("restart")}">↺ ${t("restart")}</button>`:""}<button class="chip" data-lang="de" aria-pressed="${S.lang==="de"}">DE</button><button class="chip" data-lang="en" aria-pressed="${S.lang==="en"}">EN</button></div>
   <div class="progress"><i style="width:${Math.round((progress||0)*100)}%"></i></div></div>`;
 }
 function page(html,progress){header(progress);app.innerHTML=`<div class="wrap"><main>${html}</main></div>`;window.scrollTo(0,0);bindCommon()}
@@ -410,6 +412,7 @@ function render(){
   if(h==="dashboard") return renderDashboard();
   if(h==="stationscodes") return renderCodes();
   ({start:renderStart,profile:renderProfile,overview:renderOverview,tour:renderTour,finish:renderFinish}[S.view]||renderStart)();
+  if(S.view==="tour"||S.view==="finish") addTourNav();
 }
 
 function renderStart(){
@@ -623,6 +626,32 @@ function renderCodes(){
   bindCommon();
 }
 
+/* ---------- Zurück und Neustart ---------- */
+function addTourNav(){
+  const main=document.querySelector("main"); if(!main) return;
+  const label=S.view==="finish"?t("prev_last"):(S.pos<0?t("prev_overview"):t("prev"));
+  main.insertAdjacentHTML("afterbegin",`<div class="tournav"><button class="chip" data-prev>← ${label}</button></div>`);
+  main.querySelector("[data-prev]").onclick=goPrev;
+}
+function goPrev(){
+  if(S.view==="finish"){S.view="tour";S.pos=S.route.length-1;S.stage="info";return render()}
+  if(S.pos>=0){S.pos--;S.stage="info"} else {S.view="overview"}
+  render();
+}
+function openRestart(){
+  const sh=document.getElementById("sheet"); sh.hidden=false;
+  sh.innerHTML=`<div class="sheet" role="dialog" aria-label="${t("restart_title")}"><div class="sheet-in">
+  <div class="row" style="justify-content:space-between;align-items:center"><h3>${t("restart_title")}</h3><button class="chip" data-close>${t("close")} ✕</button></div>
+  ${S.route.length?`<button class="btn" data-rs="same">↺ ${t("restart_same")}</button>`:""}
+  <button class="btn secondary" data-rs="new">${t("restart_new")}</button></div></div>`;
+  sh.querySelector("[data-close]").onclick=()=>{sh.hidden=true;sh.innerHTML=""};
+  sh.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{
+    if(b.dataset.rs==="same"){S.route=buildRoute(S.p);S.pos=-1;S.stage="map";S.hunt={};S.seen=[];S.printN=null;S.view="overview"}
+    else{const lang=S.lang;S=fresh();S.lang=lang;S.view="profile";S.step=0}
+    render();
+  });
+}
+
 /* ---------- Flyer drucken ---------- */
 function printFlyers(n){
   const f=document.querySelector(".flyer"); if(!f) return;
@@ -720,6 +749,7 @@ function bindCommon(){
   on("[data-backmap]",()=>{S.stage="map";render()});
   on("[data-scanned]",()=>{S.stage="info";render()});
   on("[data-cam]",()=>startCamera());
+  on("[data-restart]",()=>openRestart());
   on("[data-nextstation]",()=>{if(S.pos>=S.route.length-1){S.view="finish";render();return}S.pos++;S.stage="map";render()});
   on("[data-answer]",el=>{
     const room=el.dataset.room,i=+el.dataset.answer;
