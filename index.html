@@ -155,6 +155,15 @@ details.more[open] summary{margin-bottom:8px}
 .codes .qrc .q img,.codes .qrc .q canvas{width:130px;height:130px}
 .foot{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:center}
 .foot a{color:var(--muted);font-size:.9rem}
+#printarea{display:none}
+@media print{@page{size:A4;margin:12mm}
+body.printing>*:not(#printarea){display:none!important}
+body.printing,body.printing html{background:#fff!important}
+body.printing #printarea{display:block}
+.pflyer{break-after:page;page-break-after:always;border:none!important;border-radius:0!important;font-size:12pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pflyer:last-child{break-after:auto;page-break-after:auto}
+.pflyer .fh{padding:18px 22px}.pflyer .fb{padding:18px 4px;gap:14px}.pflyer h4{font-size:14pt}
+.pflyer li{margin-bottom:4px}}
 @media print{.top,.noprint,#fab{display:none!important}body,html{background:#fff}.codes{grid-template-columns:1fr 1fr}.codes .qrc{break-inside:avoid;border:2px solid #15313a;padding:28px}.codes .qrc .q img,.codes .qrc .q canvas{width:240px;height:240px}}
 </style>
 
@@ -186,7 +195,7 @@ const T = {
    done_station:"Station abgeschlossen",finish:"Zum Abschluss",ask_title:"Fragen an die Begleiterin",ask_ph:"Ihre Frage, z. B. Was macht der Herd?",ask_send:"Fragen",
    ask_none:"Dazu habe ich noch keine geprüfte Information. Bitte fragen Sie das ubineum-Team am Empfang.",close:"Schließen",
    hunt:"Schnitzeljagd",skip:"Frage überspringen",gift:"Buchstabe geschenkt!",right:"Richtig!",wrong:"Fast! Versuch es noch einmal.",word:"Euer Lösungswort",
-   fin_title:"Danke für Ihren Besuch!",fin_lead:"Hier ist Ihre persönliche Zusammenfassung.",print_q:"Wie viele Flyer möchten Sie am Empfang abholen?",print_btn:"Am Empfang ausdrucken lassen",
+   fin_title:"Danke für Ihren Besuch!",fin_lead:"Hier ist Ihre persönliche Zusammenfassung.",print_q:"Wie viele Flyer möchten Sie ausdrucken?",print_btn:"Flyer drucken",print_hint:"Im Druckfenster wählen Sie den Drucker. Auf den Leih-Tablets ist der Drucker am Empfang eingestellt. Auf dem eigenen Handy können Sie auch „Als PDF speichern“ wählen.",
    print_ok:n=>`Bestellt: ${n} Flyer liegen gleich am Empfang für Sie bereit. (Demo: In der echten Version geht der Auftrag an den Drucker am Empfang.)`,
    reset:"Rundgang beenden & Daten löschen",reset_q:"Wirklich alle Angaben auf diesem Gerät löschen?",reset_yes:"Ja, löschen",cancel:"Abbrechen",
    lang_note:"Die Inhalte der Stationen gibt es im Prototyp nur auf Deutsch.",step:(a,b)=>`Frage ${a} von ${b}`,
@@ -209,7 +218,7 @@ const T = {
    done_station:"Station completed",finish:"Finish",ask_title:"Ask your guide",ask_ph:"Your question",ask_send:"Ask",
    ask_none:"I have no checked information on that yet. Please ask the ubineum team at reception.",close:"Close",
    hunt:"Scavenger hunt",skip:"Skip question",gift:"Here is your letter anyway!",right:"Correct!",wrong:"Almost! Try again.",word:"Your solution word",
-   fin_title:"Thank you for visiting!",fin_lead:"Here is your personal summary.",print_q:"How many flyers would you like to collect at reception?",print_btn:"Print at reception",
+   fin_title:"Thank you for visiting!",fin_lead:"Here is your personal summary.",print_q:"How many flyers would you like to print?",print_btn:"Print flyer",print_hint:"Choose the printer in the print dialog. The loan tablets use the printer at reception. On your own phone you can also choose „Save as PDF“.",
    print_ok:n=>`Ordered: ${n} flyers will be ready at reception. (Demo: the real version sends this to the reception printer.)`,
    reset:"End tour & delete data",reset_q:"Delete all answers on this device?",reset_yes:"Yes, delete",cancel:"Cancel",
    lang_note:"Station content is only available in German in this prototype.",step:(a,b)=>`Question ${a} of ${b}`,
@@ -587,7 +596,7 @@ function renderFinish(){
   <div class="card"><h3>${t("print_q")}</h3>
    <div class="stepper"><button data-pn="-1" aria-label="weniger">−</button><output id="pn">${S.printN}</output><button data-pn="1" aria-label="mehr">+</button></div>
    <button class="btn" data-print>🖨️ ${t("print_btn")}</button>
-   ${S.printed?`<p class="note ok small">${esc(T[S.lang].print_ok(S.printed))}</p>`:""}</div>
+   <p class="muted small">${esc(t("print_hint"))}</p></div>
   <div class="card" id="resetbox"><button class="btn secondary" data-resetask>${t("reset")}</button></div>`,1);
   try{new QRCode(document.getElementById("flyerqr"),{text:APP_URL,width:84,height:84,colorDark:"#15313a",colorLight:"#ffffff"})}catch(e){}
 }
@@ -612,6 +621,18 @@ function renderCodes(){
   <p class="noprint"><a href="#" data-home>← zurück zur App</a></p></main></div>`;
   st.forEach((s,i)=>{try{new QRCode(document.getElementById("sc"+i),{text:s[1],width:260,height:260})}catch(e){}});
   bindCommon();
+}
+
+/* ---------- Flyer drucken ---------- */
+function printFlyers(n){
+  const f=document.querySelector(".flyer"); if(!f) return;
+  let pa=document.getElementById("printarea");
+  if(!pa){pa=document.createElement("div");pa.id="printarea";document.body.appendChild(pa)}
+  pa.innerHTML="";
+  for(let i=0;i<n;i++){const c=f.cloneNode(true);c.classList.add("pflyer");c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));pa.appendChild(c)}
+  document.body.classList.add("printing");
+  window.addEventListener("afterprint",()=>document.body.classList.remove("printing"),{once:true});
+  setTimeout(()=>window.print(),50);
 }
 
 /* ---------- Stationen per QR-Code ---------- */
@@ -707,7 +728,7 @@ function bindCommon(){
   });
   on("[data-skip]",el=>{S.hunt[el.dataset.skip]="skip";render()});
   on("[data-pn]",el=>{S.printN=Math.max(1,Math.min(50,(S.printN||1)+(+el.dataset.pn)));document.getElementById("pn").textContent=S.printN;save()});
-  on("[data-print]",()=>{S.printed=S.printN;render()});
+  on("[data-print]",()=>printFlyers(S.printN||1));
   on("[data-resetask]",()=>{document.getElementById("resetbox").innerHTML=`<p><b>${t("reset_q")}</b></p><div class="row"><button class="btn secondary" data-resetno>${t("cancel")}</button><button class="btn" data-resetyes>${t("reset_yes")}</button></div>`;bindCommon()});
   on("[data-resetno]",()=>render());
   on("[data-resetyes]",()=>{const lang=S.lang;try{localStorage.removeItem(KEY)}catch(e){}S=fresh();S.lang=lang;render()});
