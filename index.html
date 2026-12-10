@@ -1,0 +1,650 @@
+<!doctype html><html lang="de"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ubineum KI-Rundgang</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600;700&display=swap">
+<style>
+/* Layout: one column app, max 640px, big touch targets for older visitors; dashboard view is a wide 2-column screen */
+:root{
+  --bg:#f3f7f7; --surface:#ffffff; --surface-2:#e6f0f1; --ink:#15313a; --muted:#52676e;
+  --teal:#1f7f91; --teal-ink:#ffffff; --teal-soft:#d5ecef; --lime:#8fb82f; --lime-soft:#eaf3d6;
+  --line:#c9d9dc; --warn:#b86a12; --good:#2f7d3a; --stage:#fdfefe;
+  --f-head:"Lexend","Segoe UI",system-ui,sans-serif; --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1d21; --surface:#16282d; --surface-2:#1d343a; --ink:#e6f1f2; --muted:#9db3b8;
+  --teal:#47b3c6; --teal-ink:#06262c; --teal-soft:#1b3f46; --lime:#a9d34a; --lime-soft:#26361a;
+  --line:#2c464d; --warn:#e6a04c; --good:#6cc27a; --stage:#fdfefe; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1d21; --surface:#16282d; --surface-2:#1d343a; --ink:#e6f1f2; --muted:#9db3b8;
+  --teal:#47b3c6; --teal-ink:#06262c; --teal-soft:#1b3f46; --lime:#a9d34a; --lime-soft:#26361a;
+  --line:#2c464d; --warn:#e6a04c; --good:#6cc27a; --stage:#fdfefe; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:var(--f-body);font-size:18px;line-height:1.5;margin:0}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 110px}
+a{color:var(--teal)}
+.big .m-label{font-size:30px}.big .m-sub{font-size:22px}.big .m-pin text{font-size:22px}
+.flat .m-label{font-size:24px}.flat .m-sub{font-size:18px}
+.flyer .fb{font-size:.95rem}
+h1,h2,h3{font-family:var(--f-head);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:1.75rem} h2{font-size:1.4rem} h3{font-size:1.1rem}
+p{margin:0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.top-in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.brand{font-family:var(--f-head);font-weight:700;font-size:1rem;display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.brand .dot{width:26px;height:26px;border-radius:8px;background:var(--teal);display:grid;place-items:center;color:var(--teal-ink);font-size:.8rem}
+.brand small{font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font:600 .85rem var(--f-head);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--teal-ink)}
+.progress{height:6px;background:var(--surface-2)}
+.progress>i{display:block;height:100%;background:var(--lime);transition:width .4s}
+main{display:flex;flex-direction:column;gap:18px;padding-top:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.eyebrow{font:600 .8rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.btn{font:600 1.1rem var(--f-head);min-height:58px;border-radius:var(--r);border:none;background:var(--teal);color:var(--teal-ink);padding:14px 20px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+.btn.secondary{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.btn.lime{background:var(--lime);color:#13230a}
+.btn.ghost{background:transparent;color:var(--teal);min-height:44px;font-size:1rem;width:auto;padding:8px 4px}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,.icon-btn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 160px;width:auto}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.opt>span{min-width:0}
+h1,h2,h3,h4,p,li,.opt,.bubble,.why,.btn,.tag,.eyebrow,.msg,summary{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.guide>*{min-width:0}
+.feat h3{min-width:0}
+.opt{font:600 1.05rem var(--f-head);text-align:left;min-height:64px;border-radius:var(--r);border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:12px 14px;cursor:pointer;display:flex;align-items:center;gap:10px}
+.opt .ic{font-size:1.5rem;line-height:1;flex:none}
+.opt small{display:block;font:400 .85rem var(--f-body);color:var(--muted)}
+.opt[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}
+.opt[aria-pressed="true"]::after{content:"✓";margin-left:auto;color:var(--teal);font-size:1.2rem}
+.steps{font:600 .85rem var(--f-head);color:var(--muted)}
+/* avatar */
+.guide{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:end}
+.guide .face{width:96px;height:120px;border-radius:18px;overflow:hidden;background:var(--stage);border:2px solid var(--teal-soft)}
+.guide .face img{width:100%;height:auto;display:block;transform:scale(1.9);transform-origin:50% 4%}
+.bubble{position:relative;background:var(--teal-soft);border-radius:18px 18px 18px 4px;padding:14px 16px;font-size:1.05rem}
+.bubble .speak{margin-top:8px}
+.icon-btn{font:600 .9rem var(--f-head);display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--teal);color:var(--teal);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer}
+/* map */
+.map{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px;overflow:hidden}
+.map svg{width:100%;height:auto;display:block}
+.m-wall{fill:var(--surface-2);stroke:var(--muted);stroke-width:2}
+.m-room{fill:var(--surface);stroke:var(--line);stroke-width:2}
+.m-room.dim{fill:var(--surface-2)}
+.m-room.target{fill:var(--lime-soft);stroke:var(--lime);stroke-width:4}
+.m-room.done{fill:var(--teal-soft)}
+.m-label{font:600 15px var(--f-head);fill:var(--ink)}
+.m-sub{font:400 12px var(--f-body);fill:var(--muted)}
+.m-pin circle{fill:var(--teal)} .m-pin text{font:700 16px var(--f-head);fill:var(--teal-ink)}
+.m-pin.target circle{fill:var(--lime)} .m-pin.target text{fill:#13230a}
+.m-pin.later circle{fill:var(--line)} .m-pin.later text{fill:var(--muted)}
+.pulse{fill:none;stroke:var(--lime);stroke-width:4;animation:pulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.2)}}
+.route{fill:none;stroke:var(--lime);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14 12;animation:march 1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-26}}
+.route-head{fill:var(--lime)}
+@media (prefers-reduced-motion:reduce){.route,.pulse{animation:none}.route-head animateMotion{display:none}}
+/* features */
+.feat{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.feat:first-of-type{border-top:none;padding-top:0}
+.feat h3{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tag{font:600 .72rem var(--f-head);letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.tag.hit{background:var(--lime-soft);color:var(--ink)}
+.why{background:var(--lime-soft);border-radius:12px;padding:10px 12px;font-size:.95rem}
+.why b{font-family:var(--f-head)}
+details.more{border:1.5px dashed var(--line);border-radius:12px;padding:10px 12px}
+details.more summary{font:600 1rem var(--f-head);color:var(--teal);cursor:pointer;min-height:32px}
+details.more[open] summary{margin-bottom:8px}
+.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.list li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.num{width:34px;height:34px;border-radius:50%;background:var(--teal);color:var(--teal-ink);display:grid;place-items:center;font:700 .95rem var(--f-head)}
+.num.later{background:var(--surface-2);color:var(--muted)}
+.num.done{background:var(--lime);color:#13230a}
+/* quiz */
+.quiz{background:var(--surface);border:2px solid var(--lime);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px}
+.word{display:flex;gap:6px}
+.word span{width:38px;height:44px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font:700 1.3rem var(--f-head);background:var(--surface)}
+.word span.got{border-color:var(--lime);background:var(--lime-soft)}
+.opt.right{border-color:var(--good);background:var(--lime-soft)}
+.opt.wrong{border-color:var(--warn)}
+/* chat */
+.sheet{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--surface);border-top:2px solid var(--teal);border-radius:18px 18px 0 0;max-height:80vh;display:flex;flex-direction:column;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+.sheet-in{max-width:640px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px;min-height:0}
+.msgs{overflow:auto;display:flex;flex-direction:column;gap:8px;min-height:80px}
+.msg{padding:10px 12px;border-radius:14px;max-width:88%}
+.msg.me{align-self:flex-end;background:var(--teal);color:var(--teal-ink)}
+.msg.bot{align-self:flex-start;background:var(--surface-2)}
+.ask{display:flex;gap:8px}
+.ask input{flex:1;min-width:0;font:1rem var(--f-body);padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;width:62px;height:62px;border-radius:50%;border:none;background:var(--ink);color:var(--bg);font:700 1.6rem var(--f-head);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+/* flyer */
+.flyer{background:#fff;color:#15313a;border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
+.flyer .fh{background:#1f7f91;color:#fff;padding:18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.flyer .fb{padding:18px;display:flex;flex-direction:column;gap:12px}
+.flyer h4{font:700 1rem "Lexend",sans-serif;margin:0;color:#1f7f91}
+.flyer ul{margin:4px 0 0;padding-left:18px}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:52px;height:52px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 1.5rem var(--f-head);cursor:pointer}
+.stepper output{font:700 1.6rem var(--f-head);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.note{border-left:4px solid var(--warn);background:var(--surface);padding:10px 12px;border-radius:8px;font-size:.92rem}
+.ok{border-left-color:var(--good)}
+.scanbox{aspect-ratio:1;max-width:260px;width:100%;margin:0 auto;border-radius:20px;border:3px dashed var(--teal);display:grid;place-items:center;background:var(--surface-2);position:relative;overflow:hidden}
+.scanbox::after{content:"";position:absolute;left:8%;right:8%;height:3px;background:var(--lime);top:10%;animation:scan 2s ease-in-out infinite alternate}
+@keyframes scan{to{top:88%}}
+@media (prefers-reduced-motion:reduce){.scanbox::after{animation:none;top:50%}}
+/* dashboard */
+.dash{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center;padding:24px max(24px,env(safe-area-inset-right,0px)) 24px max(24px,env(safe-area-inset-left,0px));max-width:1300px;margin:0 auto}
+.dash .who{display:flex;gap:20px;align-items:center}
+.dash .who img{height:min(56vh,440px);width:auto;max-width:40%;border-radius:24px;background:var(--stage)}
+.dash .bubble{font-size:1.4rem}
+.dash h1{font-size:2.6rem}
+.qrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.qrc{background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.qrc .q{background:#fff;padding:12px;border-radius:12px}
+.qrc .q img,.qrc .q canvas{display:block;width:200px;height:200px}
+.qrc h2{font-size:1.5rem}
+@media (max-width:800px){.dash{grid-template-columns:1fr}.dash h1{font-size:2rem}}
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.codes .qrc{padding:14px}
+.codes .qrc .q img,.codes .qrc .q canvas{width:130px;height:130px}
+.foot{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:center}
+.foot a{color:var(--muted);font-size:.9rem}
+</style>
+
+<div id="top"></div>
+<div id="app"><div class="wrap"><main><p>KI-Rundgang wird geladen …</p></main></div></div>
+<div id="sheet" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+"use strict";
+const APP_URL = "https://listue05.github.io/ki-rundgang-ubineum/";
+const DATA = [{"id": "F1", "raum": "Flur", "name": "Präsenzmelder mit Statusmeldung", "tags": ["Sicherheit", "Vernetzung"], "rel": {"senioren": 2, "schule": 2, "pflege": 2, "unternehmen": 3}, "einfach": "Ein Sensor im Flur bemerkt, wenn jemand da ist, und zeigt an, in welchem Zustand die Wohnung gerade ist.", "fachlich": "Präsenzmelder im Eingangsbereich, kombiniert mit einer Statusanzeige der Wohnung. Zustände vernetzter Geräte werden zentral zusammengeführt und sichtbar gemacht.", "hl": true}, {"id": "F2", "raum": "Flur", "name": "Zentralschalter An/Aus", "tags": ["Sicherheit", "Energie", "Komfort"], "rel": {"senioren": 3, "schule": 2, "pflege": 1, "unternehmen": 2}, "einfach": "Mit einem einzigen Schalter an der Tür lässt sich beim Gehen alles Wichtige ausschalten.", "fachlich": "Zentraler Schalter, der definierte Verbraucher gesammelt schaltet. Reduziert Stand-by-Verbrauch und das Risiko vergessener Geräte.", "hl": false}, {"id": "F3", "raum": "Flur", "name": "Elektronisches Schlüsselbrett", "tags": ["Sicherheit", "Komfort"], "rel": {"senioren": 2, "schule": 2, "pflege": 1, "unternehmen": 2}, "einfach": "Ein elektronisches Schlüsselbrett hilft, den Überblick über die Schlüssel zu behalten.", "fachlich": "Schlüsselbrett mit elektronischer Erfassung. Funktionsumfang und mögliche Anbindung an die Statusmeldung sind vor Ort zu klären.", "hl": false}, {"id": "F4", "raum": "Flur", "name": "Türkommunikation mit Kamera", "tags": ["Sicherheit", "Vernetzung"], "rel": {"senioren": 3, "schule": 1, "pflege": 2, "unternehmen": 3}, "einfach": "Bevor man die Tür öffnet, sieht man auf einem Bildschirm, wer davor steht.", "fachlich": "Video-Türsprechanlage mit Sicht- und Sprechverbindung zum Besucher vor dem Öffnen.", "hl": false}, {"id": "F5", "raum": "Flur", "name": "Behindertengerechte Automatiktür", "tags": ["Barrierefreiheit", "Komfort"], "rel": {"senioren": 3, "schule": 2, "pflege": 3, "unternehmen": 3}, "einfach": "Die Tür öffnet sich automatisch – ideal mit Rollator oder Rollstuhl.", "fachlich": "Automatische Türanlage für barrierefreie Erschließung. Durchgang mit Hilfsmitteln ohne Kraftaufwand.", "hl": true}, {"id": "F6", "raum": "Alle Räume", "name": "Präsenzerfassung / Sturzerkennung", "tags": ["Sicherheit", "Gesundheit", "Vernetzung"], "rel": {"senioren": 3, "schule": 3, "pflege": 3, "unternehmen": 3}, "einfach": "In allen Räumen erkennen Sensoren, wenn jemand stürzt, und geben automatisch Bescheid, damit schnell Hilfe kommt.", "fachlich": "Raumübergreifende Präsenzerfassung mit Sturzerkennung. Ereignisse werden an eine Leittechnik weitergeleitet, die eine Alarmierung auslösen kann.", "hl": true}, {"id": "W1", "raum": "Wohnzimmer", "name": "TV/Multimedia mit Vitaldaten", "tags": ["Gesundheit", "Vernetzung", "Komfort"], "rel": {"senioren": 3, "schule": 2, "pflege": 3, "unternehmen": 2}, "einfach": "Auf dem Fernseher lassen sich Gesundheitswerte anzeigen – ganz bequem vom Sofa aus.", "fachlich": "TV als zentrale Anzeigeoberfläche für Vitaldaten aus angebundenen Messgeräten. Schnittstelle zwischen Medizintechnik und Unterhaltungselektronik.", "hl": true}, {"id": "W2", "raum": "Wohnzimmer", "name": "Lichtsteuerung", "tags": ["Komfort", "Energie", "Sicherheit"], "rel": {"senioren": 2, "schule": 2, "pflege": 1, "unternehmen": 2}, "einfach": "Das Licht lässt sich bequem steuern und hilft, sich sicher in der Wohnung zu bewegen.", "fachlich": "Vernetzte Lichtsteuerung. Beitrag zu Komfort, Sturzprävention und Energieeinsparung.", "hl": false}, {"id": "W3", "raum": "Wohnzimmer", "name": "Personenlift mit Deckenverankerung", "tags": ["Barrierefreiheit", "Gesundheit"], "rel": {"senioren": 3, "schule": 3, "pflege": 3, "unternehmen": 2}, "einfach": "Ein Lift an einer Schiene an der Decke bewegt Menschen sicher, zum Beispiel vom Sessel bis ins Bad. Das entlastet auch Pflegende.", "fachlich": "Deckenliftsystem mit Schienenführung für rückenschonenden Transfer pflegebedürftiger Personen, laut Grundriss raumübergreifend.", "hl": true}, {"id": "W4", "raum": "Wohnzimmer", "name": "Medikamentenfach mit Durchreiche", "tags": ["Gesundheit", "Sicherheit"], "rel": {"senioren": 3, "schule": 1, "pflege": 3, "unternehmen": 2}, "einfach": "Ein Fach für Medikamente, das über eine Durchreiche befüllt werden kann.", "fachlich": "Medikamentenfach mit Durchreiche. Ermöglicht das Befüllen, ohne den Wohnbereich betreten zu müssen, und unterstützt eine geordnete Medikation.", "hl": false}, {"id": "W5", "raum": "Wohnzimmer", "name": "Aufstehsessel", "tags": ["Barrierefreiheit", "Komfort"], "rel": {"senioren": 3, "schule": 2, "pflege": 3, "unternehmen": 1}, "einfach": "Der Sessel unterstützt beim Hinsetzen und Aufstehen.", "fachlich": "Motorisch unterstützter Sessel. Fördert Selbstständigkeit und reduziert das Sturzrisiko beim Positionswechsel.", "hl": false}, {"id": "W6", "raum": "Wohnzimmer", "name": "Wandbild mit Infrarotheizung", "tags": ["Energie", "Komfort"], "rel": {"senioren": 1, "schule": 3, "pflege": 1, "unternehmen": 3}, "einfach": "Das Bild an der Wand ist gleichzeitig eine Heizung – die Wärme fühlt sich an wie Sonnenstrahlen.", "fachlich": "Infrarotheizpaneel mit Motivoberfläche. Strahlungswärme statt Konvektion, platzsparend integrierbar.", "hl": true}, {"id": "W7", "raum": "Wohnzimmer", "name": "Intelligente Heizungssteuerung", "tags": ["Energie", "Vernetzung", "Komfort"], "rel": {"senioren": 2, "schule": 2, "pflege": 1, "unternehmen": 3}, "einfach": "Die Heizung regelt sich selbst und heizt nur, wenn es nötig ist. Das spart Energie.", "fachlich": "Vernetzte Einzelraumregelung als Ansatzpunkt für Energieeffizienz in der Wohnungswirtschaft.", "hl": false}, {"id": "W8", "raum": "Wohnzimmer", "name": "Display", "tags": ["Vernetzung", "Komfort"], "rel": {"senioren": 2, "schule": 2, "pflege": 2, "unternehmen": 3}, "einfach": "Über einen Bildschirm lassen sich Informationen zur Wohnung abrufen.", "fachlich": "Zentrales Bedien- bzw. Informationsdisplay. Funktion vor Ort zu klären.", "hl": false}, {"id": "K1", "raum": "Küche", "name": "Raumcontroller", "tags": ["Vernetzung", "Energie", "Komfort"], "rel": {"senioren": 1, "schule": 2, "pflege": 2, "unternehmen": 3}, "einfach": "Ein kleines Steuergerät kümmert sich um das Raumklima in der Küche.", "fachlich": "Raumcontroller zur Erfassung und Regelung von Raumparametern. Genaue Funktion vor Ort zu klären.", "hl": false}, {"id": "K2", "raum": "Küche", "name": "Höhenverstellbare Küchenmöbel", "tags": ["Barrierefreiheit", "Komfort"], "rel": {"senioren": 3, "schule": 2, "pflege": 3, "unternehmen": 3}, "einfach": "Herd und Spüle lassen sich in der Höhe verstellen – im Stehen genauso nutzbar wie im Rollstuhl.", "fachlich": "Ergonomisch anpassbare Küchenzeile mit höhenverstellbaren Elementen. Flexibel für wechselnde Bewohner und Bedarfe.", "hl": true}, {"id": "K3", "raum": "Küche", "name": "Hängeschränke mit Liftsystem", "tags": ["Barrierefreiheit"], "rel": {"senioren": 3, "schule": 2, "pflege": 2, "unternehmen": 2}, "einfach": "Die Oberschränke lassen sich herunterholen, sodass man ohne Leiter an alles kommt.", "fachlich": "Hängeschränke mit Liftsystem zur Absenkung auf Greifhöhe.", "hl": false}, {"id": "K4", "raum": "Küche", "name": "Automatische Herdabschaltung", "tags": ["Sicherheit"], "rel": {"senioren": 3, "schule": 2, "pflege": 3, "unternehmen": 3}, "einfach": "Wird der Herd vergessen, schaltet er sich automatisch ab. Das beugt Bränden vor.", "fachlich": "Herdüberwachung mit automatischer Abschaltung. Zentrale Präventionsmaßnahme, besonders bei nachlassender Gedächtnisleistung.", "hl": true}, {"id": "K5", "raum": "Küche", "name": "Lüftungsempfehlung", "tags": ["Gesundheit", "Energie"], "rel": {"senioren": 2, "schule": 3, "pflege": 1, "unternehmen": 2}, "einfach": "Die Wohnung zeigt an, wann gelüftet werden sollte.", "fachlich": "Lüftungsempfehlung auf Basis von Raumluftwerten. Beugt Feuchteschäden vor und unterstützt energiesparendes Lüften.", "hl": false}, {"id": "K6", "raum": "Küche", "name": "Medikamentenerinnerung", "tags": ["Gesundheit"], "rel": {"senioren": 3, "schule": 1, "pflege": 3, "unternehmen": 2}, "einfach": "Die Wohnung erinnert daran, wann Medikamente eingenommen werden sollen.", "fachlich": "Erinnerungsfunktion zur Medikamenteneinnahme. Unterstützt die Therapietreue.", "hl": false}, {"id": "K7", "raum": "Küche", "name": "Hausnotrufsystem", "tags": ["Sicherheit", "Gesundheit"], "rel": {"senioren": 3, "schule": 2, "pflege": 3, "unternehmen": 3}, "einfach": "Im Notfall reicht ein Knopfdruck, um Hilfe zu rufen.", "fachlich": "Hausnotrufsystem zur Alarmierung im Notfall, ein Kernelement vieler Konzepte für altersgerechtes Wohnen.", "hl": false}, {"id": "B1", "raum": "Bad", "name": "Bodengleiche Dusche", "tags": ["Barrierefreiheit", "Sicherheit"], "rel": {"senioren": 3, "schule": 1, "pflege": 3, "unternehmen": 3}, "einfach": "Ohne Stufe in die Dusche, mit Klappsitz und Griffen zum Festhalten.", "fachlich": "Schwellenlose Dusche mit Duschklappsitz und Haltegriffen, Standard barrierefreier Badgestaltung.", "hl": false}, {"id": "B2", "raum": "Bad", "name": "Höhenverstellbares WC", "tags": ["Barrierefreiheit"], "rel": {"senioren": 3, "schule": 1, "pflege": 3, "unternehmen": 2}, "einfach": "Die Toilette lässt sich auf die passende Höhe einstellen.", "fachlich": "Höhenverstellbares WC zur Anpassung an individuelle Bedarfe und Pflegesituationen.", "hl": false}, {"id": "B3", "raum": "Bad", "name": "Badewanne mit Einstiegstür", "tags": ["Barrierefreiheit", "Komfort"], "rel": {"senioren": 3, "schule": 2, "pflege": 3, "unternehmen": 2}, "einfach": "In diese Badewanne steigt man durch eine Tür und wird sicher abgesenkt.", "fachlich": "Badewanne mit Einstiegstür und Wannenlifter für sicheren Ein- und Ausstieg ohne Übersteigen des Wannenrands.", "hl": true}, {"id": "B4", "raum": "Bad", "name": "Präsenzmelder", "tags": ["Sicherheit", "Energie"], "rel": {"senioren": 2, "schule": 1, "pflege": 2, "unternehmen": 2}, "einfach": "Ein Sensor merkt, ob sich jemand im Bad aufhält.", "fachlich": "Präsenzmelder im Bad als Datenquelle für Licht, Sicherheit oder Aktivitätsauswertung.", "hl": false}, {"id": "B5", "raum": "Bad", "name": "Infrarot-Wandspiegel", "tags": ["Komfort", "Energie"], "rel": {"senioren": 1, "schule": 3, "pflege": 1, "unternehmen": 2}, "einfach": "Der Spiegel ist gleichzeitig eine Heizung und beschlägt nicht.", "fachlich": "Spiegel mit Infrarot-Heizelement: Strahlungswärme und beschlagfreie Oberfläche.", "hl": false}, {"id": "B6", "raum": "Bad", "name": "Höhenverstellbares Waschbecken", "tags": ["Barrierefreiheit"], "rel": {"senioren": 3, "schule": 1, "pflege": 3, "unternehmen": 2}, "einfach": "Das Waschbecken lässt sich in der Höhe verstellen, auch für die Nutzung im Sitzen.", "fachlich": "Höhenverstellbares Waschbecken, unterfahrbar bzw. anpassbar für unterschiedliche Nutzer.", "hl": false}, {"id": "B7", "raum": "Bad", "name": "Vitaldatenwaage", "tags": ["Gesundheit", "Vernetzung"], "rel": {"senioren": 3, "schule": 2, "pflege": 3, "unternehmen": 2}, "einfach": "Eine Waage, die Gesundheitswerte misst.", "fachlich": "Vernetzte Vitaldatenwaage als mögliche Datenquelle für die Vitaldaten-Anzeige.", "hl": false}, {"id": "S1", "raum": "Schlafzimmer", "name": "Höhenverstellbares Bett mit Aktivitätserkennung", "tags": ["Gesundheit", "Barrierefreiheit", "Sicherheit"], "rel": {"senioren": 3, "schule": 2, "pflege": 3, "unternehmen": 3}, "einfach": "Das Bett lässt sich in der Höhe verstellen und erkennt, ob jemand im Bett ist oder aufsteht.", "fachlich": "Pflegegerechtes, höhenverstellbares Bett mit Aktivitätserkennung als Datenbasis für Assistenzfunktionen.", "hl": true}, {"id": "S2", "raum": "Schlafzimmer", "name": "Sturzerkennung", "tags": ["Sicherheit", "Gesundheit"], "rel": {"senioren": 3, "schule": 2, "pflege": 3, "unternehmen": 3}, "einfach": "Stürzt jemand im Schlafzimmer, wird das erkannt und Hilfe kann kommen.", "fachlich": "Sturzerkennung im Schlafzimmer als Teil der raumübergreifenden Präsenzerfassung (siehe F6).", "hl": false}];
+
+/* ---------- Texte (Oberfläche) ---------- */
+const T = {
+ de:{start_hi:"Herzlich willkommen im ubineum! Ich bin Ihre Begleiterin für den KI-Rundgang.",
+   start_title:"Ihr persönlicher Rundgang",start_lead:"Beantworten Sie bis zu vier kurze Fragen. Danach zeigen wir Ihnen die Stationen, die zu Ihnen passen, und erklären immer, warum.",
+   start_btn:"Rundgang starten",lang:"Sprache",next:"Weiter",back:"Zurück",
+   q_mode:"Wie sind Sie heute unterwegs?",alone:"Ich bin allein unterwegs",alone_s:"mit dem eigenen Handy",group:"Wir sind eine Gruppe",group_s:"mit Tablet vom Empfang",
+   q_age:"Wie alt sind Sie?",q_gtype:"Was für eine Gruppe sind Sie?",q_gsize:"Wie viele Personen sind Sie ungefähr?",
+   q_school:"Was wünscht sich die Lehrkraft?",q_hunt:"Soll die Klasse bei der Schnitzeljagd mitmachen?",q_kids:"Sind Kinder dabei?",yes:"Ja",no:"Nein",
+   q_int:"Was interessiert Sie?",q_int_s:"Mehrere Antworten möglich",q_time:"Wie viel Zeit haben Sie?",
+   t_kurz:"Kurz",t_kurz_s:"ca. 15 Minuten",t_mittel:"Mittel",t_mittel_s:"ca. 30 Minuten",t_lang:"Lang",t_lang_s:"60 Minuten und mehr",
+   overview:"Ihr Rundgang",overview_lead:"So haben wir Ihren Rundgang zusammengestellt:",go:"Los geht's",
+   map_next:"Ihre nächste Station",reached:"Station erreicht",scan_title:"QR-Code an der Station scannen",
+   scan_lead:"Halten Sie das Gerät vor den QR-Code an der Tür.",scan_demo:"Scan bestätigen (Demo)",
+   scan_note:"Im Prototyp wird das Scannen simuliert. In der veröffentlichten Version öffnet sich hier die Kamera.",
+   more:"Willst du mehr erfahren?",more_s:"Weitere Ausstattung in diesem Raum",why:"Warum empfehlen wir das?",read:"Vorlesen",stop:"Stopp",
+   done_station:"Station abgeschlossen",finish:"Zum Abschluss",ask_title:"Fragen an die Begleiterin",ask_ph:"Ihre Frage, z. B. Was macht der Herd?",ask_send:"Fragen",
+   ask_none:"Dazu habe ich noch keine geprüfte Information. Bitte fragen Sie das ubineum-Team am Empfang.",close:"Schließen",
+   hunt:"Schnitzeljagd",skip:"Frage überspringen",gift:"Buchstabe geschenkt!",right:"Richtig!",wrong:"Fast! Versuch es noch einmal.",word:"Euer Lösungswort",
+   fin_title:"Danke für Ihren Besuch!",fin_lead:"Hier ist Ihre persönliche Zusammenfassung.",print_q:"Wie viele Flyer möchten Sie am Empfang abholen?",print_btn:"Am Empfang ausdrucken lassen",
+   print_ok:n=>`Bestellt: ${n} Flyer liegen gleich am Empfang für Sie bereit. (Demo: In der echten Version geht der Auftrag an den Drucker am Empfang.)`,
+   reset:"Rundgang beenden & Daten löschen",reset_q:"Wirklich alle Angaben auf diesem Gerät löschen?",reset_yes:"Ja, löschen",cancel:"Abbrechen",
+   lang_note:"Die Inhalte der Stationen gibt es im Prototyp nur auf Deutsch.",step:(a,b)=>`Frage ${a} von ${b}`,
+   intro_title:"Musterwohnung",flat_lead:"Barrierefreies, vernetztes Wohnen zum Anfassen. Sie besuchen die Räume in dieser Reihenfolge:",
+   later:"folgt",eingang:"Eingang",musterwohnung:"Musterwohnung",
+   hunt_done:"Zeigt das Lösungswort am Empfang. Dort wartet eine kleine Überraschung!"},
+ en:{start_hi:"Welcome to the ubineum! I am your guide for the AI tour.",
+   start_title:"Your personal tour",start_lead:"Answer up to four short questions. We then show you the stations that suit you and always explain why.",
+   start_btn:"Start tour",lang:"Language",next:"Next",back:"Back",
+   q_mode:"How are you visiting today?",alone:"I am on my own",alone_s:"with my own phone",group:"We are a group",group_s:"with a tablet from reception",
+   q_age:"How old are you?",q_gtype:"What kind of group are you?",q_gsize:"Roughly how many people?",
+   q_school:"What does the teacher want to focus on?",q_hunt:"Should the class join the scavenger hunt?",q_kids:"Are children with you?",yes:"Yes",no:"No",
+   q_int:"What are you interested in?",q_int_s:"Choose as many as you like",q_time:"How much time do you have?",
+   t_kurz:"Short",t_kurz_s:"about 15 minutes",t_mittel:"Medium",t_mittel_s:"about 30 minutes",t_lang:"Long",t_lang_s:"60 minutes or more",
+   overview:"Your tour",overview_lead:"This is how we put your tour together:",go:"Let's go",
+   map_next:"Your next station",reached:"I have arrived",scan_title:"Scan the QR code at the station",
+   scan_lead:"Hold the device in front of the QR code at the door.",scan_demo:"Confirm scan (demo)",
+   scan_note:"The prototype simulates the scan. The published version opens the camera here.",
+   more:"Want to know more?",more_s:"More features in this room",why:"Why do we recommend this?",read:"Read aloud",stop:"Stop",
+   done_station:"Station completed",finish:"Finish",ask_title:"Ask your guide",ask_ph:"Your question",ask_send:"Ask",
+   ask_none:"I have no checked information on that yet. Please ask the ubineum team at reception.",close:"Close",
+   hunt:"Scavenger hunt",skip:"Skip question",gift:"Here is your letter anyway!",right:"Correct!",wrong:"Almost! Try again.",word:"Your solution word",
+   fin_title:"Thank you for visiting!",fin_lead:"Here is your personal summary.",print_q:"How many flyers would you like to collect at reception?",print_btn:"Print at reception",
+   print_ok:n=>`Ordered: ${n} flyers will be ready at reception. (Demo: the real version sends this to the reception printer.)`,
+   reset:"End tour & delete data",reset_q:"Delete all answers on this device?",reset_yes:"Yes, delete",cancel:"Cancel",
+   lang_note:"Station content is only available in German in this prototype.",step:(a,b)=>`Question ${a} of ${b}`,
+   intro_title:"Model flat",flat_lead:"Accessible, connected living to try out. You will visit the rooms in this order:",
+   later:"coming",eingang:"Entrance",musterwohnung:"Model flat",
+   hunt_done:"Show the solution word at reception for a small surprise!"}
+};
+
+/* ---------- Profil-Optionen ---------- */
+const AGES=[["u18","unter 18","under 18"],["18","18–29","18–29"],["30","30–49","30–49"],["50","50–64","50–64"],["65","65+","65+"]];
+const GTYPES=[["schule","🎒","Schulklasse","School class"],["senioren","👵","Senioren","Seniors"],["pflege","🩺","Pflege & Fachpublikum","Care professionals"],
+  ["unternehmen","🏢","Unternehmen & Wohnungswirtschaft","Companies & housing"],["familie","👨‍👩‍👧","Familie","Family"],["allgemein","🔎","Allgemein interessiert","Generally interested"]];
+const GSIZES=[["2","2–5"],["6","6–15"],["16","16–30"],["31","über 30"]];
+const SCHOOL=[["technik","⚡","Technik & Energie","Technology & energy"],["wohnung","🏠","Musterwohnung","Model flat"],["alles","✨","Von allem etwas","A bit of everything"]];
+const INTERESTS=[["alter","🧓","Wohnen im Alter & Pflege","Ageing & care",["Barrierefreiheit","Gesundheit"]],
+  ["sicherheit","🛡️","Sicherheit","Safety",["Sicherheit"]],["gesundheit","❤️","Gesundheit","Health",["Gesundheit"]],
+  ["smarthome","📡","Smart Home & Vernetzung","Smart home",["Vernetzung","Komfort"]],["energie","⚡","Energie","Energy",["Energie"]],
+  ["ki","🤖","KI, Robotik & Automatisierung","AI & automation",["Vernetzung"]],["alles","✨","Ich will alles sehen","Show me everything",null]];
+const ROOMS=["Flur","Wohnzimmer","Küche","Bad","Schlafzimmer"];
+const ROOM_EN={Flur:"Hallway",Wohnzimmer:"Living room","Küche":"Kitchen",Bad:"Bathroom",Schlafzimmer:"Bedroom"};
+
+/* ---------- Schnitzeljagd: Lösungswort SMART ---------- */
+const HUNT={
+ Flur:{letter:"S",q:"Wie öffnet sich die Wohnungstür hier?",a:["Ganz von allein, automatisch","Nur mit einem Zauberspruch","Man muss klettern"],ok:0},
+ Wohnzimmer:{letter:"M",q:"Das Bild an der Wand ist gleichzeitig eine …",a:["Uhr","Heizung","Tür"],ok:1},
+ "Küche":{letter:"A",q:"Was passiert, wenn jemand vergisst, den Herd auszuschalten?",a:["Er spielt ein Lied","Er kocht einfach weiter","Er schaltet sich selbst aus"],ok:2},
+ Bad:{letter:"R",q:"Wie steigt man in diese Badewanne, ohne über den Rand zu klettern?",a:["Durch eine kleine Tür","Mit einer Leiter","Mit einem großen Sprung"],ok:0},
+ Schlafzimmer:{letter:"T",q:"Was kann das Bett hier besonders gut?",a:["Es kann fliegen","Es fährt hoch und runter","Es singt Gute-Nacht-Lieder"],ok:1}
+};
+
+/* ---------- Zustand ---------- */
+const KEY="ubineum-rundgang-v1";
+let S=load()||fresh();
+function fresh(){return {lang:"de",view:"start",p:{mode:null,age:null,gtype:null,gsize:null,school:null,hunt:null,kids:null,interests:[],time:null},route:[],pos:0,stage:"map",hunt:{},seen:[],printed:null}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.p?s:null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const t=k=>T[S.lang][k];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L=(de,en)=>S.lang==="en"&&en?en:de;
+
+/* ---------- Personalisierung ---------- */
+function audience(p){
+  if(p.mode==="alone") return p.age==="u18"?"schule":"senioren";
+  return {schule:"schule",senioren:"senioren",pflege:"pflege",unternehmen:"unternehmen",familie:"senioren",allgemein:"senioren"}[p.gtype]||"senioren";
+}
+function textVersion(p){const a=audience(p);return (a==="pflege"||a==="unternehmen")?"fachlich":"einfach"}
+function kidsMode(p){return (p.mode==="alone"&&p.age==="u18")||(p.mode==="group"&&(p.gtype==="schule"||(p.gtype==="familie"&&p.kids===true)))}
+function huntOn(p){return kidsMode(p)&&p.hunt!==false}
+function chosenInterests(p){
+  if(p.mode==="group"&&p.gtype==="schule"){
+    if(p.school==="technik") return INTERESTS.filter(i=>["energie","smarthome"].includes(i[0]));
+    return INTERESTS.filter(i=>i[4]);
+  }
+  if(p.interests.includes("alles")||!p.interests.length) return INTERESTS.filter(i=>i[4]);
+  return INTERESTS.filter(i=>p.interests.includes(i[0]));
+}
+function scoreFeature(f,p){
+  const aud=audience(p), ints=chosenInterests(p);
+  const hits=ints.filter(i=>i[4].some(tag=>f.tags.includes(tag)));
+  const score=(f.rel[aud]||1)+2*hits.length+(f.hl?1:0);
+  return {f,score,hits};
+}
+function roomOf(f){return f.raum==="Alle Räume"?"Flur":f.raum}
+function buildRoute(p){
+  const per={kurz:2,mittel:3,lang:99}[p.time]||3;
+  const rooms=ROOMS.map(r=>{
+    const all=DATA.filter(f=>roomOf(f)===r).map(f=>scoreFeature(f,p)).sort((a,b)=>b.score-a.score||a.f.id.localeCompare(b.f.id));
+    const top=all.slice(0,per), rest=all.slice(per);
+    const weight=all.slice(0,2).reduce((s,x)=>s+x.score,0);
+    return {room:r,top,rest,weight};
+  });
+  const flur=rooms.shift();
+  rooms.sort((a,b)=>b.weight-a.weight);
+  return [flur,...rooms];
+}
+function reasonFor(r,p){
+  const names=[...new Set(r.top.flatMap(x=>x.hits.map(h=>L(h[2],h[3]))))];
+  const feats=r.top.slice(0,2).map(x=>x.f.name).join(", ");
+  const everything=p.interests.includes("alles")||(p.mode==="group"&&p.gtype==="schule"&&p.school!=="technik");
+  if(r.room==="Flur"&&S.lang==="de") return `Hier beginnt die Wohnung. Highlights: ${feats}.`;
+  if(r.room==="Flur") return `The flat starts here. Highlights: ${feats}.`;
+  if(everything||!names.length) return L(`Überblick: ${feats}.`,`Overview: ${feats}.`);
+  return L(`Passt zu ${names.join(", ")}: ${feats}.`,`Matches ${names.join(", ")}: ${feats}.`);
+}
+
+/* ---------- Avatar ---------- */
+function avatarSrc(kids){
+  if(!kids) return "avatar/standard.jpg";
+  const m=new Date().getMonth()+1;
+  if(m===12) return "avatar/weihnachten.jpg";
+  if(m<=2) return "avatar/winter.jpg";
+  if(m<=5) return "avatar/fruehling.jpg";
+  if(m<=8) return "avatar/sommer.jpg";
+  return "avatar/herbst.jpg";
+}
+function guide(text,opts={}){
+  return `<div class="guide"><div class="face"><img src="${avatarSrc(opts.kids)}" alt="Begleiterin des Rundgangs"></div>
+  <div class="bubble"><p>${esc(text)}</p>${opts.speak!==false?`<div class="speak"><button class="icon-btn" data-speak="${esc(opts.speakText||text)}">🔊 ${t("read")}</button></div>`:""}</div></div>`;
+}
+
+/* ---------- Vorlesen: Claude-Stimme, sonst Browser-Stimme ---------- */
+let ttsCap=null;
+(async()=>{try{ttsCap=await window.claude?.use?.("tts")}catch(e){ttsCap=null}})();
+let speakingBtn=null;
+function stopSpeak(){try{ttsCap?.stop?.()}catch(e){} try{speechSynthesis.cancel()}catch(e){} if(speakingBtn){speakingBtn.innerHTML=`🔊 ${t("read")}`;speakingBtn=null}}
+async function speak(text,btn){
+  if(speakingBtn===btn){stopSpeak();return}
+  stopSpeak(); speakingBtn=btn; btn.innerHTML=`⏹ ${t("stop")}`;
+  const done=()=>{if(speakingBtn===btn){btn.innerHTML=`🔊 ${t("read")}`;speakingBtn=null}};
+  if(ttsCap){try{await ttsCap.speak(text.slice(0,2000),{language:"de"});done();return}catch(e){if(speakingBtn!==btn)return}}
+  try{const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";u.rate=.95;u.onend=done;u.onerror=done;speechSynthesis.speak(u)}catch(e){done()}
+}
+
+/* ---------- Karten ---------- */
+function ubineumMap(target){
+  const T2=target==="musterwohnung";
+  return `<svg class="big" viewBox="20 0 970 690" role="img" aria-label="Lageplan ubineum Erdgeschoss, schematisch">
+  <rect class="m-wall" x="243" y="72" width="726" height="594" rx="6"/>
+  <rect class="m-room dim" x="243" y="124" width="397" height="185"/><text class="m-label" x="441" y="222" text-anchor="middle">Büros</text>
+  <rect class="m-room ${T2?"done":"target"}" x="640" y="124" width="105" height="185"/><text class="m-label" x="692" y="240" text-anchor="middle">Foyer</text><text class="m-sub" x="692" y="266" text-anchor="middle">Empfang</text>
+  <rect class="m-room dim" x="745" y="124" width="119" height="185"/><text class="m-sub" x="804" y="222" text-anchor="middle">WC</text>
+  <rect class="m-room dim" x="864" y="124" width="105" height="185"/><text class="m-sub" x="916" y="222" text-anchor="middle">Technik</text>
+  <rect class="m-room" x="243" y="315" width="726" height="47"/><text class="m-sub" x="606" y="346" text-anchor="middle">Ausstellungsgang</text>
+  <rect class="m-room ${T2?"target":""}" x="249" y="368" width="205" height="258"/><text class="m-label" x="351" y="560" text-anchor="middle">Muster-</text><text class="m-label" x="351" y="594" text-anchor="middle">wohnung</text>
+  <rect class="m-room dim" x="474" y="368" width="106" height="110"/><text class="m-sub" x="527" y="460" text-anchor="middle">Raum</text>
+  <rect class="m-room dim" x="474" y="494" width="106" height="132"/><text class="m-sub" x="527" y="612" text-anchor="middle">Becken</text>
+  <rect class="m-room dim" x="587" y="368" width="145" height="258"/><text class="m-sub" x="660" y="560" text-anchor="middle">Ausstellung</text><text class="m-sub" x="660" y="586" text-anchor="middle">Plateau</text>
+  <rect class="m-room dim" x="739" y="368" width="118" height="258"/><text class="m-sub" x="798" y="500" text-anchor="middle">Büros</text>
+  <rect class="m-room dim" x="864" y="368" width="105" height="258"/><text class="m-sub" x="916" y="560" text-anchor="middle">Labor</text>
+  <text class="m-label" x="104" y="338" text-anchor="middle">Außen</text>
+  <rect class="m-room dim" x="45" y="355" width="119" height="58" rx="6"/><text class="m-sub" x="104" y="389" text-anchor="middle">Technik</text>
+  <rect class="m-room dim" x="45" y="425" width="119" height="58" rx="6"/><text class="m-sub" x="104" y="459" text-anchor="middle">Beete</text>
+  <rect class="m-room dim" x="45" y="495" width="119" height="58" rx="6"/><text class="m-sub" x="104" y="529" text-anchor="middle">Terrasse</text>
+  <rect class="m-room dim" x="45" y="565" width="119" height="58" rx="6"/><text class="m-sub" x="104" y="599" text-anchor="middle">Parcours</text>
+  <path d="M700 20 h80 v52 h-80z" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/><text class="m-label" x="840" y="54" text-anchor="start">Eingang</text>
+  ${T2?`<path class="route" id="rt" d="M740 60 L740 110 L700 150 L700 338 L351 338 L351 440"/>
+  <circle class="route-head" r="10"><animateMotion dur="3.2s" repeatCount="indefinite" path="M740 60 L740 110 L700 150 L700 338 L351 338 L351 440"/></circle>`:""}
+  ${pin(692,170,"1",T2?"done":"target")}${pin(351,470,"2",T2?"target":"")}
+  ${pin(527,550,"3","later")}${pin(660,470,"4","later")}${pin(104,660,"5","later")}${pin(916,470,"6","later")}
+  </svg>`;
+}
+function pin(x,y,n,cls){
+  return `<g class="m-pin ${cls}">${cls==="target"?`<circle class="pulse" cx="${x}" cy="${y}" r="20"/>`:""}<circle cx="${x}" cy="${y}" r="20"/><text x="${x}" y="${y+6}" text-anchor="middle">${cls==="done"?"✓":n}</text></g>`;
+}
+const RC={Wohnzimmer:[175,160],"Küche":[405,105],Bad:[540,170],Flur:[405,255],Schlafzimmer:[175,385]};
+function flatMap(target,doneRooms,from){
+  const room=(name,x,y,w,h)=>`<rect class="m-room ${name===target?"target":doneRooms.includes(name)?"done":""}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+  const order=S.route.map(r=>r.room);
+  const lab=(name,x,y)=>`<text class="m-label" x="${x}" y="${y}" text-anchor="middle">${esc(L(name,ROOM_EN[name]))}</text>`;
+  const pts=[from?RC[from]:[405,440]];
+  if(target!=="Flur"&&from!=="Flur") pts.push(RC.Flur);
+  pts.push(RC[target]);
+  const d=pts.map((q,i)=>(i?"L":"M")+q[0]+" "+q[1]).join(" ");
+  return `<svg class="flat" viewBox="0 0 620 480" role="img" aria-label="Grundriss Musterwohnung">
+  <rect class="m-wall" x="12" y="12" width="596" height="466" rx="6"/>
+  ${room("Wohnzimmer",20,20,310,280)}${room("Küche",330,20,150,170)}${room("Bad",480,20,120,300)}${room("Flur",330,190,150,130)}${room("Schlafzimmer",20,300,310,170)}
+  <rect x="330" y="320" width="278" height="150" fill="var(--bg)"/>
+  ${lab("Wohnzimmer",175,130)}${lab("Küche",405,80)}${lab("Bad",540,140)}${lab("Flur",405,236)}${lab("Schlafzimmer",175,360)}
+  <text class="m-sub" x="480" y="420" text-anchor="middle">${S.lang==="en"?"Flat entrance":"Wohnungseingang"}</text>
+  <path class="route" d="${d}"/>
+  <circle class="route-head" r="9"><animateMotion dur="2.6s" repeatCount="indefinite" path="${d}"/></circle>
+  ${ROOMS.map(r=>{const i=order.indexOf(r);const c=RC[r];const cls=r===target?"target":doneRooms.includes(r)?"done":"";return pin(c[0],c[1]+40,String(i+1),cls)}).join("")}
+  </svg>`;
+}
+
+/* ---------- Ansichten ---------- */
+const app=document.getElementById("app"), topEl=document.getElementById("top");
+function header(progress){
+  topEl.innerHTML=`<div class="top"><div class="top-in"><div class="brand"><span class="dot">u</span><span>ubineum</span><small>· KI-Rundgang</small></div>
+  <button class="chip" data-lang="de" aria-pressed="${S.lang==="de"}">DE</button><button class="chip" data-lang="en" aria-pressed="${S.lang==="en"}">EN</button></div>
+  <div class="progress"><i style="width:${Math.round((progress||0)*100)}%"></i></div></div>`;
+}
+function page(html,progress){header(progress);app.innerHTML=`<div class="wrap"><main>${html}</main></div>`;window.scrollTo(0,0);bindCommon()}
+
+function profileSteps(){
+  const p=S.p, steps=["mode"];
+  if(p.mode==="alone") steps.push("age","interests","time");
+  if(p.mode==="group"){steps.push("gtype","gsize"); if(p.gtype==="schule") steps.push("school"); else if(p.gtype==="familie") steps.push("kids","interests"); else steps.push("interests"); steps.push("time")}
+  if(!p.mode) steps.push("x","y","z");
+  return steps;
+}
+function opt(key,val,ic,label,sub,pressed){return `<button class="opt" data-set="${key}" data-val="${esc(val)}" aria-pressed="${pressed}">${ic?`<span class="ic">${ic}</span>`:""}<span>${esc(label)}${sub?`<small>${esc(sub)}</small>`:""}</span></button>`}
+
+function render(){
+  document.documentElement.lang=S.lang; save(); stopSpeak(); document.getElementById("fab")?.remove(); const sh0=document.getElementById("sheet"); sh0.hidden=true; sh0.innerHTML="";
+  const h=location.hash.replace("#","");
+  if(h==="dashboard") return renderDashboard();
+  if(h==="stationscodes") return renderCodes();
+  ({start:renderStart,profile:renderProfile,overview:renderOverview,tour:renderTour,finish:renderFinish}[S.view]||renderStart)();
+}
+
+function renderStart(){
+  page(`${guide(t("start_hi"))}
+  <div class="card"><span class="eyebrow">KI-Rundgang</span><h1>${t("start_title")}</h1><p class="muted">${t("start_lead")}</p>
+  <button class="btn" data-go="profile">${t("start_btn")} →</button></div>
+  <div class="foot"><a href="#dashboard">Dashboard-Ansicht (Eingang)</a><a href="#stationscodes">QR-Codes der Stationen</a></div>`,0);
+}
+
+function renderProfile(){
+  const steps=profileSteps(); S.step=Math.min(S.step||0,steps.length-1);
+  const step=steps[S.step], p=S.p, en=S.lang==="en";
+  let q="",body="",ok=false;
+  if(step==="mode"){q=t("q_mode");ok=!!p.mode;
+    body=`<div class="opts">${opt("mode","alone","📱",t("alone"),t("alone_s"),p.mode==="alone")}${opt("mode","group","👥",t("group"),t("group_s"),p.mode==="group")}</div>`}
+  if(step==="age"){q=t("q_age");ok=!!p.age;body=`<div class="opts">${AGES.map(a=>opt("age",a[0],"",en?a[2]:a[1],"",p.age===a[0])).join("")}</div>`}
+  if(step==="gtype"){q=t("q_gtype");ok=!!p.gtype;body=`<div class="opts">${GTYPES.map(g=>opt("gtype",g[0],g[1],en?g[3]:g[2],"",p.gtype===g[0])).join("")}</div>`}
+  if(step==="gsize"){q=t("q_gsize");ok=!!p.gsize;body=`<div class="opts">${GSIZES.map(g=>opt("gsize",g[0],"",g[1],"",p.gsize===g[0])).join("")}</div>`}
+  if(step==="school"){q=t("q_school");ok=!!p.school&&p.hunt!==null;
+    body=`<div class="opts">${SCHOOL.map(s=>opt("school",s[0],s[1],en?s[3]:s[2],"",p.school===s[0])).join("")}</div>
+    <h3 style="margin-top:8px">${t("q_hunt")}</h3><div class="opts">${opt("hunt","1","🧩",t("yes"),"",p.hunt===true)}${opt("hunt","0","",t("no"),"",p.hunt===false)}</div>`}
+  if(step==="kids"){q=t("q_kids");ok=p.kids!==null;
+    body=`<div class="opts">${opt("kids","1","🧒",t("yes"),L("mit Schnitzeljagd","with scavenger hunt"),p.kids===true)}${opt("kids","0","",t("no"),"",p.kids===false)}</div>`}
+  if(step==="interests"){q=t("q_int");ok=p.interests.length>0;
+    body=`<p class="muted small">${t("q_int_s")}</p><div class="opts">${INTERESTS.map(i=>opt("interests",i[0],i[1],en?i[3]:i[2],"",p.interests.includes(i[0]))).join("")}</div>`}
+  if(step==="time"){q=t("q_time");ok=!!p.time;
+    body=`<div class="opts">${["kurz","mittel","lang"].map((k,i)=>opt("time",k,["⏱️","🕑","🕓"][i],t("t_"+k),t("t_"+k+"_s"),p.time===k)).join("")}</div>`}
+  const total=steps.length;
+  page(`<div class="card"><span class="steps">${T[S.lang].step(S.step+1,total)}</span><h2>${q}</h2>${body}</div>
+  <div class="row"><button class="btn secondary" data-pback>← ${t("back")}</button><button class="btn" data-pnext ${ok?"":"disabled style='opacity:.45'"}>${S.step===total-1?t("go"):t("next")} →</button></div>`,(S.step+1)/(total+1)*.25);
+}
+
+function renderOverview(){
+  const p=S.p, kids=kidsMode(p);
+  const hi=kids?L("Super, los geht's! Wir besuchen zusammen die Musterwohnung.","Great, let's go! We'll explore the model flat together.")
+             :L("Danke! Ich habe Ihren Rundgang zusammengestellt.","Thank you! I have put your tour together.");
+  page(`${guide(hi,{kids})}
+  <div class="card"><span class="eyebrow">${t("overview")}</span><h2>${t("overview_lead")}</h2>
+  <ul class="list">
+   <li><span class="num done">✓</span><div><b>${t("eingang")}</b><p class="muted small">${L("Hier sind Sie gerade.","You are here.")}</p></div></li>
+   <li><span class="num">2</span><div><b>${t("musterwohnung")}</b><p class="small">${L("Räume in dieser Reihenfolge:","Rooms in this order:")} ${S.route.map(r=>esc(L(r.room,ROOM_EN[r.room]))).join(" → ")}</p></div></li>
+   <li><span class="num later">3</span><div><b>${L("Weitere Stationen","More stations")}</b><p class="muted small">${L("Ausstellung, Außenbereich, Labore – im Prototyp noch nicht dabei.","Exhibition, outdoor area, labs – not yet in the prototype.")}</p></div></li>
+  </ul>
+  <div class="why"><b>${t("why")}</b><br>${esc(profileSummary())}</div>
+  ${huntOn(p)?`<div class="note ok">🧩 ${L("Schnitzeljagd ist aktiv: In jedem Raum wartet eine Frage. Jede Frage kann übersprungen werden.","Scavenger hunt is on: one question per room. Every question can be skipped.")}</div>`:""}
+  <button class="btn" data-tour>${t("go")} →</button></div>`,.3);
+}
+function profileSummary(){
+  const p=S.p, en=S.lang==="en";
+  const who=p.mode==="alone"?L(`Allein, ${AGES.find(a=>a[0]===p.age)?.[1]} Jahre`,`On your own, ${AGES.find(a=>a[0]===p.age)?.[2]}`)
+    :L(`Gruppe: ${GTYPES.find(g=>g[0]===p.gtype)?.[2]}`,`Group: ${GTYPES.find(g=>g[0]===p.gtype)?.[3]}`);
+  const ints=p.mode==="group"&&p.gtype==="schule"?L(`Wunsch der Lehrkraft: ${SCHOOL.find(s=>s[0]===p.school)?.[2]}`,`Teacher's focus: ${SCHOOL.find(s=>s[0]===p.school)?.[3]}`)
+    :L("Interessen: ","Interests: ")+p.interests.map(k=>{const i=INTERESTS.find(x=>x[0]===k);return en?i[3]:i[2]}).join(", ");
+  const time=t("t_"+p.time)+" ("+t("t_"+p.time+"_s")+")";
+  const ver=textVersion(p)==="fachlich"?L("Fachliche Texte","Expert texts"):kidsMode(p)?L("Kindgerechte Ansprache","Child-friendly"):L("Einfache Sprache","Plain language");
+  return `${who} · ${ints} · ${time} · ${ver}. ${L("Räume mit den meisten Treffern zu Ihrem Profil kommen zuerst, der Flur ist immer der Anfang.","Rooms that match your profile best come first; the hallway is always the start.")}`;
+}
+
+/* Rundgang: pos -1 = zur Musterwohnung, 0..n-1 = Räume; stage map|scan|info */
+function renderTour(){
+  const p=S.p, kids=kidsMode(p), n=S.route.length, pos=S.pos;
+  const prog=.3+.65*((pos+1)+(S.stage==="info"?1:0)*.5)/(n+1);
+  const done=S.route.slice(0,Math.max(0,pos)).map(r=>r.room);
+  if(S.stage==="map"){
+    if(pos<0){
+      page(`${guide(kids?L("Folgt dem grünen Pfeil zur Musterwohnung! 🏠","Follow the green arrow to the model flat!"):L("Folgen Sie dem grünen Pfeil durch den Ausstellungsgang zur Musterwohnung.","Follow the green arrow along the exhibition corridor to the model flat."),{kids})}
+      <div class="card"><span class="eyebrow">${t("map_next")} · 2</span><h2>${t("musterwohnung")}</h2>
+      <div class="map">${ubineumMap("musterwohnung")}</div>
+      <p class="muted small">${L("Lageplan nach dem Grundriss des Erdgeschosses, vereinfacht.","Simplified ground-floor plan.")}</p>
+      <button class="btn lime" data-reached>📍 ${t("reached")}</button></div>`,prog);
+    } else {
+      const r=S.route[pos], prev=pos>0?S.route[pos-1].room:null;
+      const into={Flur:"in den Flur",Wohnzimmer:"ins Wohnzimmer","Küche":"in die Küche",Bad:"ins Bad",Schlafzimmer:"ins Schlafzimmer"}[r.room];
+      page(`${guide(kids?L(`Weiter geht's: ab ${into}!`,`Next stop: the ${ROOM_EN[r.room].toLowerCase()}!`):L(`Ihre nächste Station: ${artikel(r.room)} ${r.room}.`,`Your next station: the ${ROOM_EN[r.room].toLowerCase()}.`),{kids})}
+      <div class="card"><span class="eyebrow">${t("musterwohnung")} · ${L("Raum","Room")} ${pos+1} / ${n}</span><h2>${esc(L(r.room,ROOM_EN[r.room]))}</h2>
+      <div class="map">${flatMap(r.room,done,prev)}</div>
+      <div class="why small"><b>${t("why")}</b><br>${esc(reasonFor(r,p))}</div>
+      <button class="btn lime" data-reached>📍 ${t("reached")}</button></div>`,prog);
+    }
+    return;
+  }
+  if(S.stage==="scan"){
+    const name=pos<0?t("musterwohnung"):L(S.route[pos].room,ROOM_EN[S.route[pos].room]);
+    page(`<div class="card" style="text-align:center"><span class="eyebrow">${esc(name)}</span><h2>${t("scan_title")}</h2><p class="muted">${t("scan_lead")}</p>
+    <div class="scanbox"><span style="font-size:3rem">▦</span></div>
+    <button class="btn" data-scanned>✓ ${t("scan_demo")}</button><p class="note small" style="text-align:left">${t("scan_note")}</p>
+    <button class="btn ghost" data-backmap>← ${L("Zurück zum Lageplan","Back to the map")}</button></div>`,prog);
+    return;
+  }
+  // info
+  if(pos<0){
+    page(`${guide(kids?L("Willkommen in der Musterwohnung! Hier wohnt niemand, aber alles funktioniert wie echt. Findet ihr alle Buchstaben?","Welcome to the model flat! Nobody lives here, but everything works for real."):L("Willkommen in der Musterwohnung. Hier sehen Sie, wie Technik ein selbstständiges und sicheres Leben im Alter unterstützt.","Welcome to the model flat. See how technology supports safe, independent living in old age."),{kids})}
+    <div class="card"><span class="eyebrow">${L("Station","Station")} 2</span><h2>${t("musterwohnung")}</h2><p>${t("flat_lead")}</p>
+    <ul class="list">${S.route.map((r,i)=>`<li><span class="num">${i+1}</span><div><b>${esc(L(r.room,ROOM_EN[r.room]))}</b><p class="small muted">${esc(reasonFor(r,p))}</p></div></li>`).join("")}</ul>
+    ${huntOn(p)?wordBox():""}
+    <button class="btn" data-nextstation>${t("next")} →</button></div>`,prog);
+    return;
+  }
+  const r=S.route[pos], ver=textVersion(p), other=ver==="fachlich"?"einfach":"fachlich";
+  if(!S.seen.includes(r.room)) S.seen.push(r.room);
+  const first=r.top[0]?.f;
+  const inRoom={Flur:"im Flur",Wohnzimmer:"im Wohnzimmer","Küche":"in der Küche",Bad:"im Bad",Schlafzimmer:"im Schlafzimmer"}[r.room];
+  const hello=kids?L(`Willkommen ${inRoom}! Schaut euch zuerst das an: ${first?.name}.`,`Look at this first: ${first?.name}.`)
+                  :L(`Hier ${inRoom} empfehle ich Ihnen zuerst: ${first?.name}.`,`I recommend starting with: ${first?.name}.`);
+  const readAll=[hello,...r.top.map(x=>x.f.name+". "+x.f[ver])].join(" ");
+  const featHtml=x=>`<div class="feat"><h3>${esc(x.f.name)} ${x.f.raum==="Alle Räume"?`<span class="tag">${L("in allen Räumen","in every room")}</span>`:""}</h3>
+     <p>${esc(x.f[ver])}</p>
+     <div class="row" style="gap:6px">${x.f.tags.map(tag=>`<span class="tag ${x.hits.some(h=>h[4].includes(tag))?"hit":""}">${esc(tag)}</span>`).join("")}</div>
+     <details class="more"><summary>${t("more")}</summary><p>${esc(x.f[other])}</p></details></div>`;
+  const hunt=huntOn(p)?quizBox(r.room):"";
+  page(`${guide(hello,{kids,speakText:readAll})}
+  <div class="card"><span class="eyebrow">${t("musterwohnung")} · ${L("Raum","Room")} ${pos+1} / ${n}</span><h2>${esc(L(r.room,ROOM_EN[r.room]))}</h2>
+  ${S.lang==="en"?`<p class="note small">${t("lang_note")}</p>`:""}
+  <div class="why small"><b>${t("why")}</b><br>${esc(reasonFor(r,p))}</div>
+  ${r.top.map(featHtml).join("")}
+  ${r.rest.length?`<details class="more"><summary>${t("more_s")} (${r.rest.length})</summary>${r.rest.map(featHtml).join("")}</details>`:""}
+  </div>
+  ${hunt}
+  <button class="btn" data-nextstation>${pos===n-1?t("finish"):t("done_station")} →</button>`,prog);
+  const fab=document.createElement("button");fab.id="fab";fab.className="fab";fab.textContent="?";fab.setAttribute("aria-label",t("ask_title"));fab.onclick=()=>openAsk(r);document.body.appendChild(fab);
+}
+function artikel(r){return {Flur:"der",Wohnzimmer:"das","Küche":"die",Bad:"das",Schlafzimmer:"das"}[r]}
+
+function wordBox(){
+  return `<div><b>${t("word")}</b><div class="word" style="margin-top:6px">${ROOMS.map(r=>`<span class="${S.hunt[r]?"got":""}">${S.hunt[r]?HUNT[r].letter:""}</span>`).join("")}</div></div>`;
+}
+function quizBox(room){
+  const q=HUNT[room], st=S.hunt[room];
+  if(st) return `<div class="quiz"><span class="eyebrow">🧩 ${t("hunt")}</span><p><b>${st==="skip"?t("gift"):t("right")}</b> ${L("Euer Buchstabe:","Your letter:")} <b style="font-size:1.4rem">${q.letter}</b></p>${wordBox()}</div>`;
+  return `<div class="quiz"><span class="eyebrow">🧩 ${t("hunt")}</span><h3>${esc(q.q)}</h3>
+  <div class="opts" style="grid-template-columns:1fr">${q.a.map((a,i)=>`<button class="opt" data-answer="${i}" data-room="${esc(room)}">${esc(a)}</button>`).join("")}</div>
+  <p class="small" id="quizmsg" aria-live="polite"></p>
+  <button class="btn ghost" data-skip="${esc(room)}">${t("skip")} ↷</button>${wordBox()}</div>`;
+}
+
+/* ---------- Fragen an die Begleiterin (regelbasiert) ---------- */
+const STOP=new Set("der die das und oder ist sind was wie wo wer warum hier ein eine einen einem kann man mit für von zu im in auf den dem des es ich sie du wir macht machen funktioniert gibt tut geht a the is how what does".split(" "));
+function beantworteFrage(frage,room){
+  const words=frage.toLowerCase().replace(/[^a-zäöüß0-9 ]/g," ").split(/\s+/).filter(w=>w.length>2&&!STOP.has(w));
+  if(!words.length) return null;
+  const pool=[...DATA].sort((a,b)=>(roomOf(b)===room)-(roomOf(a)===room));
+  let best=null,bs=0;
+  for(const f of pool){
+    const hay=(f.name+" "+f.tags.join(" ")+" "+f.einfach+" "+f.fachlich).toLowerCase();
+    let s=0; for(const w of words){ if(f.name.toLowerCase().includes(w.slice(0,5))) s+=3; else if(hay.includes(w.slice(0,5))) s+=1 }
+    if(roomOf(f)===room) s+=.5;
+    if(s>bs){bs=s;best=f}
+  }
+  return bs>=1.5?best:null;
+}
+function openAsk(r){
+  const sh=document.getElementById("sheet"); sh.hidden=false;
+  sh.innerHTML=`<div class="sheet" role="dialog" aria-label="${t("ask_title")}"><div class="sheet-in">
+  <div class="row" style="justify-content:space-between;align-items:center"><h3>${t("ask_title")}</h3><button class="chip" data-close>${t("close")} ✕</button></div>
+  <div class="msgs" id="msgs"><div class="msg bot">${esc(L("Fragen Sie mich etwas zu diesem Raum, zum Beispiel: „Was macht der Herd?“","Ask me something about this room."))}</div></div>
+  <form class="ask" id="askf"><input id="askin" autocomplete="off" placeholder="${esc(t("ask_ph"))}" aria-label="${esc(t("ask_ph"))}"><button class="chip" aria-pressed="true">${t("ask_send")}</button></form></div></div>`;
+  const msgs=document.getElementById("msgs");
+  sh.querySelector("[data-close]").onclick=()=>{sh.hidden=true;sh.innerHTML=""};
+  document.getElementById("askf").onsubmit=e=>{e.preventDefault();const inp=document.getElementById("askin");const q=inp.value.trim();if(!q)return;inp.value="";
+    msgs.insertAdjacentHTML("beforeend",`<div class="msg me">${esc(q)}</div>`);
+    const f=beantworteFrage(q,r.room);
+    const ans=f?`${f.name}: ${f[textVersion(S.p)]}${roomOf(f)!==r.room?L(` (Das finden Sie ${f.raum==="Alle Räume"?"in allen Räumen":"im Raum "+f.raum}.)`,` (Room: ${f.raum})`):""}`:t("ask_none");
+    msgs.insertAdjacentHTML("beforeend",`<div class="msg bot">${esc(ans)}</div>`);msgs.scrollTop=msgs.scrollHeight};
+  setTimeout(()=>document.getElementById("askin")?.focus(),50);
+}
+
+/* ---------- Abschluss ---------- */
+function renderFinish(){
+  const p=S.p, kids=kidsMode(p), ver=textVersion(p);
+  const groupN={"2":3,"6":8,"16":20,"31":30}[p.gsize]||1;
+  if(S.printN==null) S.printN=p.mode==="group"?groupN:1;
+  const word=ROOMS.map(r=>S.hunt[r]?HUNT[r].letter:"·").join("");
+  const date=new Date().toLocaleDateString(S.lang==="en"?"en-GB":"de-DE",{day:"numeric",month:"long",year:"numeric"});
+  page(`${guide(kids?L("Ihr wart super! Hier ist eure Zusammenfassung.","You were great! Here is your summary."):t("fin_title")+" "+t("fin_lead"),{kids})}
+  <div class="flyer"><div class="fh"><div><div style="font:700 1.3rem Lexend,sans-serif">ubineum</div><div style="opacity:.85">${L("Mein KI-Rundgang","My AI tour")} · ${esc(date)}</div></div>
+  <div class="q" id="flyerqr" style="background:#fff;padding:6px;border-radius:8px"></div></div>
+  <div class="fb"><p style="font-size:.92rem;color:#52676e">${esc(profileSummary())}</p>
+  ${S.route.map(r=>`<div><h4>${esc(r.room)}</h4><ul>${r.top.map(x=>`<li><b>${esc(x.f.name)}</b>: ${esc(x.f[ver])}</li>`).join("")}</ul></div>`).join("")}
+  ${huntOn(p)?`<div><h4>🧩 ${t("word")}</h4><p style="font:700 1.6rem Lexend,sans-serif;letter-spacing:.3em">${word}</p><p>${t("hunt_done")}</p></div>`:""}
+  <p style="font-size:.85rem;color:#52676e">ubineum · Zwickau · ${L("Inhalte aus geprüften Textbausteinen","Content from checked text modules")}</p></div></div>
+  <div class="card"><h3>${t("print_q")}</h3>
+   <div class="stepper"><button data-pn="-1" aria-label="weniger">−</button><output id="pn">${S.printN}</output><button data-pn="1" aria-label="mehr">+</button></div>
+   <button class="btn" data-print>🖨️ ${t("print_btn")}</button>
+   ${S.printed?`<p class="note ok small">${esc(T[S.lang].print_ok(S.printed))}</p>`:""}</div>
+  <div class="card" id="resetbox"><button class="btn secondary" data-resetask>${t("reset")}</button></div>`,1);
+  try{new QRCode(document.getElementById("flyerqr"),{text:APP_URL,width:84,height:84,colorDark:"#15313a",colorLight:"#ffffff"})}catch(e){}
+}
+
+/* ---------- Dashboard & Stations-Codes ---------- */
+function renderDashboard(){
+  topEl.innerHTML="";
+  app.innerHTML=`<div class="dash"><div style="display:flex;flex-direction:column;gap:20px">
+   <span class="eyebrow">ubineum · KI-Rundgang</span><h1>Herzlich willkommen im ubineum!</h1>
+   <div class="who"><img src="avatar/standard.jpg" alt="Begleiterin des Rundgangs"><div class="bubble">Starten Sie Ihren persönlichen KI-Rundgang: Scannen Sie einfach den QR-Code. <span class="muted" style="display:block;font-size:1rem;margin-top:6px">Welcome! Scan the code to start your personal tour.</span></div></div></div>
+   <div class="qrs"><div class="qrc"><div class="q" id="qr1"></div><h2>📱 Ich bin allein unterwegs</h2><p class="muted">Mit dem eigenen Handy scannen</p></div>
+   <div class="qrc"><div class="q" id="qr2"></div><h2>👥 Wir sind eine Gruppe</h2><p class="muted">Tablet am Empfang abholen und scannen</p></div>
+   <p class="small muted" style="grid-column:1/-1;text-align:center"><a href="#" data-home>← zurück zur App</a></p></div></div>`;
+  for(const id of ["qr1","qr2"]) try{new QRCode(document.getElementById(id),{text:APP_URL,width:400,height:400,colorDark:"#15313a",colorLight:"#ffffff"})}catch(e){}
+  bindCommon();
+}
+function renderCodes(){
+  header(0);
+  const st=[["Musterwohnung","ubineum:station:musterwohnung"],...ROOMS.map(r=>[r,"ubineum:musterwohnung:"+r.toLowerCase()])];
+  app.innerHTML=`<div class="wrap" style="max-width:1000px"><main><div class="card"><h1>QR-Codes der Stationen</h1><p class="muted">Diese Codes hängen an den Türen. Im Prototyp dienen sie zur Demonstration, das Scannen wird in der App simuliert.</p></div>
+  <div class="codes">${st.map((s,i)=>`<div class="qrc"><div class="q" id="sc${i}"></div><h3>${esc(s[0])}</h3><p class="small muted">${esc(s[1])}</p></div>`).join("")}</div>
+  <p><a href="#" data-home>← zurück zur App</a></p></main></div>`;
+  st.forEach((s,i)=>{try{new QRCode(document.getElementById("sc"+i),{text:s[1],width:260,height:260})}catch(e){}});
+  bindCommon();
+}
+
+/* ---------- Ereignisse ---------- */
+function bindCommon(){
+  document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang;if(S.route.length)S.route=buildRoute(S.p);render()});
+  document.querySelectorAll("[data-speak]").forEach(b=>b.onclick=()=>speak(b.dataset.speak,b));
+  document.querySelectorAll("[data-home]").forEach(a=>a.onclick=e=>{e.preventDefault();history.replaceState(null,"",location.pathname+location.search);render()});
+  const on=(sel,fn)=>document.querySelectorAll(sel).forEach(el=>el.onclick=()=>fn(el));
+  on("[data-go]",el=>{S.view=el.dataset.go;S.step=0;render()});
+  on("[data-set]",el=>{
+    const k=el.dataset.set,v=el.dataset.val,p=S.p;
+    if(k==="interests"){
+      if(v==="alles") p.interests=p.interests.includes("alles")?[]:["alles"];
+      else{p.interests=p.interests.filter(x=>x!=="alles");p.interests=p.interests.includes(v)?p.interests.filter(x=>x!==v):[...p.interests,v]}
+    } else if(k==="hunt"||k==="kids") p[k]=v==="1";
+    else { if(k==="mode"&&p.mode!==v){Object.assign(p,{age:null,gtype:null,gsize:null,school:null,hunt:null,kids:null})} if(k==="gtype"&&p.gtype!==v){p.school=null;p.hunt=null;p.kids=null} p[k]=v }
+    render();
+  });
+  on("[data-pnext]",el=>{if(el.disabled)return;const steps=profileSteps();if(S.step<steps.length-1){S.step++;render()}else{S.route=buildRoute(S.p);S.pos=-1;S.stage="map";S.hunt={};S.seen=[];S.printed=null;S.printN=null;S.view="overview";render()}});
+  on("[data-pback]",()=>{if(S.step>0){S.step--;}else S.view="start";render()});
+  on("[data-tour]",()=>{S.view="tour";S.pos=-1;S.stage="map";render()});
+  on("[data-reached]",()=>{S.stage="scan";render()});
+  on("[data-backmap]",()=>{S.stage="map";render()});
+  on("[data-scanned]",()=>{S.stage="info";render()});
+  on("[data-nextstation]",()=>{if(S.pos>=S.route.length-1){S.view="finish";render();return}S.pos++;S.stage="map";render()});
+  on("[data-answer]",el=>{
+    const room=el.dataset.room,i=+el.dataset.answer;
+    if(i===HUNT[room].ok){el.classList.add("right");S.hunt[room]="ok";setTimeout(render,700)}
+    else{el.classList.add("wrong");const m=document.getElementById("quizmsg");if(m)m.textContent=t("wrong")}
+  });
+  on("[data-skip]",el=>{S.hunt[el.dataset.skip]="skip";render()});
+  on("[data-pn]",el=>{S.printN=Math.max(1,Math.min(50,(S.printN||1)+(+el.dataset.pn)));document.getElementById("pn").textContent=S.printN;save()});
+  on("[data-print]",()=>{S.printed=S.printN;render()});
+  on("[data-resetask]",()=>{document.getElementById("resetbox").innerHTML=`<p><b>${t("reset_q")}</b></p><div class="row"><button class="btn secondary" data-resetno>${t("cancel")}</button><button class="btn" data-resetyes>${t("reset_yes")}</button></div>`;bindCommon()});
+  on("[data-resetno]",()=>render());
+  on("[data-resetyes]",()=>{const lang=S.lang;try{localStorage.removeItem(KEY)}catch(e){}S=fresh();S.lang=lang;render()});
+}
+window.addEventListener("hashchange",render);
+render();
+</script>
+
+</body></html>
