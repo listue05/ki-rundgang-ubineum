@@ -155,6 +155,7 @@ details.more[open] summary{margin-bottom:8px}
 .codes .qrc .q img,.codes .qrc .q canvas{width:130px;height:130px}
 .foot{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:center}
 .foot a{color:var(--muted);font-size:.9rem}
+@media print{.top,.noprint,#fab{display:none!important}body,html{background:#fff}.codes{grid-template-columns:1fr 1fr}.codes .qrc{break-inside:avoid;border:2px solid #15313a;padding:28px}.codes .qrc .q img,.codes .qrc .q canvas{width:240px;height:240px}}
 </style>
 
 <div id="top"></div>
@@ -179,8 +180,8 @@ const T = {
    t_kurz:"Kurz",t_kurz_s:"ca. 15 Minuten",t_mittel:"Mittel",t_mittel_s:"ca. 30 Minuten",t_lang:"Lang",t_lang_s:"60 Minuten und mehr",
    overview:"Ihr Rundgang",overview_lead:"So haben wir Ihren Rundgang zusammengestellt:",go:"Los geht's",
    map_next:"Ihre nächste Station",reached:"Station erreicht",scan_title:"QR-Code an der Station scannen",
-   scan_lead:"Halten Sie das Gerät vor den QR-Code an der Tür.",scan_demo:"Scan bestätigen (Demo)",
-   scan_note:"Im Prototyp wird das Scannen simuliert. In der veröffentlichten Version öffnet sich hier die Kamera.",
+   scan_lead:"Tippen Sie auf „Kamera öffnen“ und halten Sie das Gerät vor den QR-Code an der Tür.",scan_demo:"Weiter ohne Scan",cam_open:"Kamera öffnen",cam_wait:"Suche QR-Code …",cam_err:"Die Kamera ließ sich nicht öffnen. Erlauben Sie den Kamerazugriff im Browser oder scannen Sie den Code mit der normalen Kamera-App.",cam_other:"Das ist der Code für eine andere Station. Kein Problem, wir öffnen sie für Sie.",cam_unknown:"Dieser Code gehört nicht zum Rundgang.",
+   scan_note:"Sie können den Code auch mit der normalen Kamera-App Ihres Handys scannen.",
    more:"Willst du mehr erfahren?",more_s:"Weitere Ausstattung in diesem Raum",why:"Warum empfehlen wir das?",read:"Vorlesen",stop:"Stopp",
    done_station:"Station abgeschlossen",finish:"Zum Abschluss",ask_title:"Fragen an die Begleiterin",ask_ph:"Ihre Frage, z. B. Was macht der Herd?",ask_send:"Fragen",
    ask_none:"Dazu habe ich noch keine geprüfte Information. Bitte fragen Sie das ubineum-Team am Empfang.",close:"Schließen",
@@ -202,8 +203,8 @@ const T = {
    t_kurz:"Short",t_kurz_s:"about 15 minutes",t_mittel:"Medium",t_mittel_s:"about 30 minutes",t_lang:"Long",t_lang_s:"60 minutes or more",
    overview:"Your tour",overview_lead:"This is how we put your tour together:",go:"Let's go",
    map_next:"Your next station",reached:"I have arrived",scan_title:"Scan the QR code at the station",
-   scan_lead:"Hold the device in front of the QR code at the door.",scan_demo:"Confirm scan (demo)",
-   scan_note:"The prototype simulates the scan. The published version opens the camera here.",
+   scan_lead:"Tap „Open camera“ and hold the device in front of the QR code at the door.",scan_demo:"Continue without scanning",cam_open:"Open camera",cam_wait:"Looking for a QR code …",cam_err:"The camera could not be opened. Allow camera access in your browser or scan the code with your normal camera app.",cam_other:"This code belongs to another station. No problem, we will open it for you.",cam_unknown:"This code is not part of the tour.",
+   scan_note:"You can also scan the code with your phone's normal camera app.",
    more:"Want to know more?",more_s:"More features in this room",why:"Why do we recommend this?",read:"Read aloud",stop:"Stop",
    done_station:"Station completed",finish:"Finish",ask_title:"Ask your guide",ask_ph:"Your question",ask_send:"Ask",
    ask_none:"I have no checked information on that yet. Please ask the ubineum team at reception.",close:"Close",
@@ -394,7 +395,9 @@ function opt(key,val,ic,label,sub,pressed){return `<button class="opt" data-set=
 
 function render(){
   document.documentElement.lang=S.lang; save(); stopSpeak(); document.getElementById("fab")?.remove(); const sh0=document.getElementById("sheet"); sh0.hidden=true; sh0.innerHTML="";
+  stopCamera();
   const h=location.hash.replace("#","");
+  if(h.startsWith("station-")) return arriveAt(h.slice(8));
   if(h==="dashboard") return renderDashboard();
   if(h==="stationscodes") return renderCodes();
   ({start:renderStart,profile:renderProfile,overview:renderOverview,tour:renderTour,finish:renderFinish}[S.view]||renderStart)();
@@ -482,8 +485,11 @@ function renderTour(){
   if(S.stage==="scan"){
     const name=pos<0?t("musterwohnung"):L(S.route[pos].room,ROOM_EN[S.route[pos].room]);
     page(`<div class="card" style="text-align:center"><span class="eyebrow">${esc(name)}</span><h2>${t("scan_title")}</h2><p class="muted">${t("scan_lead")}</p>
-    <div class="scanbox"><span style="font-size:3rem">▦</span></div>
-    <button class="btn" data-scanned>✓ ${t("scan_demo")}</button><p class="note small" style="text-align:left">${t("scan_note")}</p>
+    <div class="scanbox" id="scanbox"><span style="font-size:3rem">▦</span></div>
+    <button class="btn" data-cam>📷 ${t("cam_open")}</button>
+    <p class="small" id="cammsg" aria-live="polite"></p>
+    <p class="note small" style="text-align:left">${t("scan_note")}</p>
+    <button class="btn secondary" data-scanned>${t("scan_demo")}</button>
     <button class="btn ghost" data-backmap>← ${L("Zurück zum Lageplan","Back to the map")}</button></div>`,prog);
     return;
   }
@@ -600,12 +606,74 @@ function renderDashboard(){
 }
 function renderCodes(){
   header(0);
-  const st=[["Musterwohnung","ubineum:station:musterwohnung"],...ROOMS.map(r=>[r,"ubineum:musterwohnung:"+r.toLowerCase()])];
-  app.innerHTML=`<div class="wrap" style="max-width:1000px"><main><div class="card"><h1>QR-Codes der Stationen</h1><p class="muted">Diese Codes hängen an den Türen. Im Prototyp dienen sie zur Demonstration, das Scannen wird in der App simuliert.</p></div>
+  const st=Object.keys(STATIONS).map(id=>[id==="musterwohnung"?"Musterwohnung (Eingang)":"Musterwohnung · "+STATIONS[id],stationUrl(id)]);
+  app.innerHTML=`<div class="wrap" style="max-width:1000px"><main><div class="card noprint"><h1>QR-Codes der Stationen</h1><p class="muted">Diese Codes hängen an den Türen. Besucher scannen sie in der App oder mit der normalen Handykamera und landen direkt bei der Station.</p><button class="btn" onclick="window.print()">🖨️ Codes drucken</button></div>
   <div class="codes">${st.map((s,i)=>`<div class="qrc"><div class="q" id="sc${i}"></div><h3>${esc(s[0])}</h3><p class="small muted">${esc(s[1])}</p></div>`).join("")}</div>
-  <p><a href="#" data-home>← zurück zur App</a></p></main></div>`;
+  <p class="noprint"><a href="#" data-home>← zurück zur App</a></p></main></div>`;
   st.forEach((s,i)=>{try{new QRCode(document.getElementById("sc"+i),{text:s[1],width:260,height:260})}catch(e){}});
   bindCommon();
+}
+
+/* ---------- Stationen per QR-Code ---------- */
+const STATIONS={musterwohnung:"Musterwohnung",flur:"Flur",wohnzimmer:"Wohnzimmer",kueche:"Küche",bad:"Bad",schlafzimmer:"Schlafzimmer"};
+function stationUrl(id){return APP_URL.replace(/#.*$/,"")+"#station-"+id}
+function stationFromText(txt){
+  const m=String(txt).match(/#station-([a-z]+)/)||String(txt).match(/^ubineum:(?:station|musterwohnung):([a-zäöü]+)/i);
+  if(!m) return null; const id=m[1].toLowerCase().replace("küche","kueche");
+  return STATIONS[id]?id:null;
+}
+function arriveAt(id){
+  history.replaceState(null,"",location.pathname+location.search);
+  if(!STATIONS[id]) return render();
+  if(S.view!=="tour"||!S.route.length){
+    page(`${guide(L(`Sie stehen an der Station ${STATIONS[id]}. Damit ich Ihnen die passenden Infos zeigen kann, starten Sie bitte zuerst Ihren Rundgang.`,`You are at the station ${STATIONS[id]}. Please start your tour first so I can show you the right information.`))}
+    <div class="card"><h2>${esc(STATIONS[id])}</h2><button class="btn" data-go="profile">${t("start_btn")} →</button></div>`,0);
+    return;
+  }
+  const pos=id==="musterwohnung"?-1:S.route.findIndex(r=>r.room===STATIONS[id]);
+  if(pos<-1) return render();
+  S.pos=pos; S.stage="info"; render();
+}
+let camStream=null, camLoop=null;
+function stopCamera(){ if(camLoop){cancelAnimationFrame(camLoop);camLoop=null} if(camStream){camStream.getTracks().forEach(tr=>tr.stop());camStream=null} }
+function loadJsQR(){return new Promise((ok,fail)=>{if(window.jsQR) return ok();const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js";sc.onload=ok;sc.onerror=fail;document.head.appendChild(sc)})}
+async function startCamera(){
+  const box=document.getElementById("scanbox"), msg=document.getElementById("cammsg");
+  if(!box) return;
+  try{
+    stopCamera();
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
+    box.innerHTML=`<video id="camv" playsinline muted autoplay style="width:100%;height:100%;object-fit:cover"></video>`;
+    const v=document.getElementById("camv"); v.srcObject=camStream; await v.play();
+    msg.textContent=t("cam_wait");
+    let detector=null; try{ if("BarcodeDetector" in window) detector=new BarcodeDetector({formats:["qr_code"]}) }catch(e){detector=null}
+    if(!detector) await loadJsQR();
+    const cv=document.createElement("canvas"), cx=cv.getContext("2d",{willReadFrequently:true});
+    let busy=false;
+    const tick=async()=>{
+      if(!camStream) return;
+      if(!busy && v.readyState>=2){
+        busy=true; let txt=null;
+        try{
+          if(detector){const r=await detector.detect(v); if(r.length) txt=r[0].rawValue}
+          else{const w=v.videoWidth,h=v.videoHeight,sc=Math.min(1,640/w);cv.width=w*sc;cv.height=h*sc;cx.drawImage(v,0,0,cv.width,cv.height);const r=window.jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height); if(r) txt=r.data}
+        }catch(e){}
+        busy=false;
+        if(txt){
+          const id=stationFromText(txt);
+          if(!id){msg.textContent=t("cam_unknown")}
+          else{
+            const want=S.pos<0?"musterwohnung":Object.keys(STATIONS).find(k=>STATIONS[k]===S.route[S.pos].room);
+            stopCamera();
+            if(id!==want){msg.textContent=t("cam_other");setTimeout(()=>arriveAt(id),1200)} else arriveAt(id);
+            return;
+          }
+        }
+      }
+      camLoop=requestAnimationFrame(tick);
+    };
+    camLoop=requestAnimationFrame(tick);
+  }catch(e){ stopCamera(); if(msg) msg.textContent=t("cam_err") }
 }
 
 /* ---------- Ereignisse ---------- */
@@ -630,6 +698,7 @@ function bindCommon(){
   on("[data-reached]",()=>{S.stage="scan";render()});
   on("[data-backmap]",()=>{S.stage="map";render()});
   on("[data-scanned]",()=>{S.stage="info";render()});
+  on("[data-cam]",()=>startCamera());
   on("[data-nextstation]",()=>{if(S.pos>=S.route.length-1){S.view="finish";render();return}S.pos++;S.stage="map";render()});
   on("[data-answer]",el=>{
     const room=el.dataset.room,i=+el.dataset.answer;
