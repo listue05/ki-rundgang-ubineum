@@ -296,13 +296,13 @@ function reasonFor(r,p){
 
 /* ---------- Avatar ---------- */
 function avatarSrc(kids){
-  if(!kids) return "avatar/standard.jpg";
+  if(!kids) return "standard.jpg";
   const m=new Date().getMonth()+1;
-  if(m===12) return "avatar/weihnachten.jpg";
-  if(m<=2) return "avatar/winter.jpg";
-  if(m<=5) return "avatar/fruehling.jpg";
-  if(m<=8) return "avatar/sommer.jpg";
-  return "avatar/herbst.jpg";
+  if(m===12) return "weihnachten.jpg";
+  if(m<=2) return "winter.jpg";
+  if(m<=5) return "fruehling.jpg";
+  if(m<=8) return "sommer.jpg";
+  return "herbst.jpg";
 }
 function guide(text,opts={}){
   return `<div class="guide"><div class="face"><img src="${avatarSrc(opts.kids)}" alt="Begleiterin des Rundgangs"></div>
@@ -591,7 +591,7 @@ function renderDashboard(){
   topEl.innerHTML="";
   app.innerHTML=`<div class="dash"><div style="display:flex;flex-direction:column;gap:20px">
    <span class="eyebrow">ubineum · KI-Rundgang</span><h1>Herzlich willkommen im ubineum!</h1>
-   <div class="who"><img src="avatar/standard.jpg" alt="Begleiterin des Rundgangs"><div class="bubble">Starten Sie Ihren persönlichen KI-Rundgang: Scannen Sie einfach den QR-Code. <span class="muted" style="display:block;font-size:1rem;margin-top:6px">Welcome! Scan the code to start your personal tour.</span></div></div></div>
+   <div class="who"><img src="standard.jpg" alt="Begleiterin des Rundgangs"><div class="bubble">Starten Sie Ihren persönlichen KI-Rundgang: Scannen Sie einfach den QR-Code. <span class="muted" style="display:block;font-size:1rem;margin-top:6px">Welcome! Scan the code to start your personal tour.</span></div></div></div>
    <div class="qrs"><div class="qrc"><div class="q" id="qr1"></div><h2>📱 Ich bin allein unterwegs</h2><p class="muted">Mit dem eigenen Handy scannen</p></div>
    <div class="qrc"><div class="q" id="qr2"></div><h2>👥 Wir sind eine Gruppe</h2><p class="muted">Tablet am Empfang abholen und scannen</p></div>
    <p class="small muted" style="grid-column:1/-1;text-align:center"><a href="#" data-home>← zurück zur App</a></p></div></div>`;
